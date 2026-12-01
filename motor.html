@@ -333,14 +333,14 @@ body.m tbody tr:hover td{background:#f7faff}
 .m-rev-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.m-rev-h b{font-size:14px}
 .m-rev-est{font-size:12.5px;border-radius:999px;padding:2px 10px;background:#fff4d6;color:#7a5200;font-weight:600}.m-rev-est.ok{background:#e7f6ec;color:#1f6f43}
 .m-rev-h .m-rev-acc{margin-left:auto;display:flex;gap:6px}
-.m-rev-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px;margin-top:10px}
-.m-rev-c{border:1px solid transparent;background:#f4f6f9;border-radius:10px;padding:7px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.m-rev-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin-top:8px}
+.m-rev-c{border:1px solid transparent;background:#f4f6f9;border-radius:9px;padding:5px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}
 /* 01-dic-2026 · tarjetas en pastel sólido (sin franja lateral de color) */
 .m-rev-c.bad{background:#fdeceb}.m-rev-c.warn{background:#fff4d6}.m-rev-c.info{background:#e8f0fb}.m-rev-c.vio{background:#f1ebfb}
 .m-rev-c.on{box-shadow:0 0 0 2px #0b1f3a inset}.m-rev-c.cero{opacity:.55}.m-rev-c.hecho{background:#e7f6ec}
-.m-rev-t{font-size:12px;font-weight:600;color:#344054}.m-rev-n{font-size:20px;font-weight:700;line-height:1.1}.m-rev-s{font-size:11.5px;color:#5a6878;min-height:15px}
-.m-rev-p{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:12px}
-.m-rev-p button{border:1px solid #cdd6e2;background:#fff;border-radius:7px;padding:2px 9px;font:inherit;font-size:12px;cursor:pointer;color:inherit}.m-rev-c.on .m-rev-p button{background:#0b1f3a;color:#fff;border-color:#0b1f3a}
+.m-rev-top{display:flex;align-items:baseline;gap:6px;min-width:0}.m-rev-t{font-size:12px;font-weight:600;color:#344054;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m-rev-n{font-size:17px;font-weight:700;line-height:1.1}.m-rev-s{font-size:11px;color:#5a6878;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-rev-p{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px;font-size:11.5px}.m-rev-p:empty{display:none}
+.m-rev-p button{border:1px solid #cdd6e2;background:#fff;border-radius:7px;padding:1px 8px;font:inherit;font-size:11.5px;cursor:pointer;color:inherit}.m-rev-c.on .m-rev-p button{background:#0b1f3a;color:#fff;border-color:#0b1f3a}
 .m-rev-p label{display:flex;align-items:center;gap:4px;cursor:pointer}
 .m-rev-c.fuera{opacity:.45;border:1px dashed #b8c2d0}
 .m-rev-nota{font-size:11.5px;color:#5a6878;margin:8px 0 0}
@@ -434,7 +434,8 @@ body.m tbody tr:hover td{background:#f7faff}
 .m-vista-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
 .m-vista-bar .m-viewtitle{margin:0;flex:1 1 auto}
 .m-vista-bar .m-chips-tabs{margin:0}
-.m-vista-bar .m-tabs-r{margin-left:0}
+.m-vista-bar .m-tabs-r{margin-left:0;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.m-vista button,#mColBtn{white-space:nowrap}.m-vista{margin-right:0}
 .m-pant{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:18px;padding:6px 0}
 .m-pant-est{background:#f7f9fc;border:1px solid #e1e6ee;border-radius:10px;padding:14px;font-size:13px;line-height:1.6}
 .m-pant-est b{font-size:15px}
@@ -619,6 +620,12 @@ tr.m-lt-g-inm td{background:#fff1e6!important}
 .pre-k-a{background:#e3edfb;color:#1e4f9a}.pre-k-v{background:#e3f4ea;color:#1f6f43}.pre-k-g{background:#eef1f5;color:#3d4a5a}.pre-k-r{background:#fde4e4;color:#9b1c1c}.pre-k-w{background:#fff1d1;color:#7a5200}
 .m-combo{position:relative;display:block}.m-combo>input{width:100%}.m-combo>.pre-ac{width:100%;min-width:260px}
 .pre-acc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+/* 01-dic-2026 · acciones de la preasignación arriba (antes al final de la tabla) */
+.pre-top{background:#f4f6f9;border-radius:10px;padding:8px 10px;margin:8px 0}.pre-top .pre-acc{margin:0;justify-content:flex-end}
+.pre-top .pre-bar .pre-est{margin-right:auto}.pre-top .pre-dir{border-top:1px dashed #d0d5dd;padding-top:6px;margin-top:6px}
+.pre-top .pre-apartar{margin:6px 0 0!important;font-size:12.5px}.pre-top .pre-apartar .m-dim{font-weight:400}
+[data-theme="dark"] .pre-top{background:#111a2e}
+.pre-sr{color:#7a5200}
 .pre-combo{position:relative;display:inline-block}.pre-combo input{width:300px}
 .pre-ac{position:absolute;left:0;top:calc(100% + 4px);z-index:60;width:400px;max-height:300px;overflow-y:auto;background:#fff;border:1px solid #c9d6ea;border-radius:10px;box-shadow:0 8px 24px rgba(11,31,58,.16);display:none;padding:4px 0}
 .pre-ac.open{display:block}.pre-ac-i{padding:7px 12px;cursor:pointer;display:flex;flex-direction:column;border-bottom:1px solid #f0f3f8}.pre-ac-i b{font-size:12.5px;color:#0b1f3a}.pre-ac-i small{font-size:10.5px;color:#6b7785}
@@ -3929,7 +3936,7 @@ document.addEventListener('keydown', e => {
         <button type="button" class="m-btn m-btn-out m-btn-sm" data-rv="plegar">${plegado ? 'Mostrar ▾' : 'Ocultar ▴'}</button></span></div>` +
         (plegado && !RV.pers ? '' : `<div class="m-rev-g">` + lista.map(c => { const L = v[c.id], n = L.length, el = elegidas.has(c.id), h = ok.has(c.id);
           return `<div class="m-rev-c ${c.c}${act === c.id ? ' on' : ''}${!n ? ' cero' : ''}${h && n ? ' hecho' : ''}${RV.pers && !el ? ' fuera' : ''}">
-            <span class="m-rev-t">${c.t}</span><span class="m-rev-n">${fmt(n)}</span><span class="m-rev-s">${n ? c.s(L) : 'Nada en este corte'}</span>
+            <span class="m-rev-top"><span class="m-rev-t" title="${c.t}">${c.t}</span><span class="m-rev-n">${fmt(n)}</span></span>${(() => { const st = n ? c.s(L) : 'Nada en este corte'; return `<span class="m-rev-s" title="${String(st).replace(/"/g, '&quot;')}">${st}</span>`; })()}
             <span class="m-rev-p">${RV.pers ? `<label><input type="checkbox" data-rvq="${c.id}"${el ? ' checked' : ''}> Mostrar</label>`
               : (n ? `<button type="button" data-rvv="${c.id}">${act === c.id ? 'Quitar filtro' : 'Ver líneas'}</button><label><input type="checkbox" data-rvok="${c.id}"${h ? ' checked' : ''}> Revisado</label>` : '')}</span></div>`; }).join('') + '</div>' +
           (RV.pers ? '<p class="m-rev-nota">Marque las tarjetas que quiere ver en cada corte. La selección queda guardada en este equipo.</p>' : ''));
@@ -5547,6 +5554,16 @@ document.addEventListener('keydown', e => {
       if (p.transito && !(r.citas || []).some(c => (c[0] + (c[3] ? ' · ' + c[3] : '')) === p.transito)) citas = `<option value="k" selected>${E(p.transito)} · ${F(p.cantTransito)}</option>` + citas;
       return `<div class="m-f-row"><div class="m-f m-f-q m-filtros"><label>Tránsito (cita del calendario)</label><select id="preCita">${citas}</select></div>
           <div class="m-f m-filtros" style="flex:0 0 160px"><label>Vigente hasta</label><input type="date" id="preHasta" value="${E(p.hasta || '')}"></div></div>
+        <div class="pre-top"><div class="pre-acc pre-bar">
+          <span class="pre-est ${p.sucio || !p.id ? 'pre-est-p' : 'pre-est-ok'}">${PRE.guardando ? 'Guardando en el servidor…' : p.sucio || !p.id ? 'Cambios sin guardar · quedan en este equipo hasta que guarde' : 'Guardada en el servidor · ' + E(p.actualizado || '') + ' (hora de Panamá) · ' + E(p.por || '')}</span>
+          ${p.id ? '<button type="button" class="m-btn m-btn-out" id="preAnular">Anular preasignación</button>' : ''}
+          ${(() => { const f = p.id && !p.sucio ? p.lineas.filter(l => estadoLinea(p, l).t === 'Esperando F8' && N(l.q) > 0 && !l.pedida).length : 0; return f ? `<button type="button" class="m-btn m-btn-out" id="prePedirTodas" title="Correo de solicitud de F8 a las unidades que aún no se les pidió">Pedir F8 a las que faltan (${f})</button>` : ''; })()}
+          <button type="button" class="m-btn m-btn-pri" id="preGuardar"${libres < 0 || PRE.guardando ? ' disabled' : ''}>Guardar preasignación</button></div>
+        ${p.id && !p.sucio ? `<div class="pre-acc pre-dir">
+          ${(() => { const g = PRE.planes.find(x => x.id === p.id); return g && g.notifDir ? `<span class="pre-dir-est">✉ Notificada a la Dirección ${E(g.notifDir)}</span>` : '<span class="pre-dir-est m-dim">Aún no se notifica a la Dirección</span>'; })()}
+          <button type="button" class="m-btn m-btn-out" id="preImprimir" title="Hoja del reparto para imprimir o guardar en PDF">🖨 Imprimir reparto</button>
+          <button type="button" class="m-btn m-btn-out" id="preNotificar" title="Correo a la Dirección (ALERTAS_CONFIG) con el reparto de este tránsito">${PRE.notifConfirmar === p.id ? '✉ Confirmar envío a la Dirección' : '✉ Notificar a la Dirección'}</button></div>` : ''}
+        <label class="m-chk pre-apartar" title="El estado «F8 recibida» se ve cuando la F8 de esa unidad está en la lista del paso 1 o en el corte."><input type="checkbox" id="preApartar"${p.apartar ? ' checked' : ''}> Apartar en el Motor mientras esté vigente <span class="m-dim">· el Motor no entrega estas cantidades a otras unidades cuando ingrese el tránsito; si vence sin F8, vuelve al reparto normal</span></label></div>
         ${fuera ? '<div class="m-nota pre-fuera">Este tránsito ya no figura en el calendario de tránsitos (se publica solo la última semana), pero la preasignación sigue vigente hasta la fecha indicada. El consumo y el inventario por unidad no están disponibles para este renglón.</div>' : ''}
         <div class="pre-kpis"><div class="pre-k pre-k-a"><span>Viene en el tránsito</span><b>${F(p.cantTransito)}</b></div><div class="pre-k pre-k-v"><span>Preasignado</span><b>${F(tot)}</b></div>
           <div class="pre-k ${libres < 0 ? 'pre-k-r' : 'pre-k-g'}"><span>Sin preasignar</span><b>${F(libres)}</b></div><div class="pre-k pre-k-w"><span>Existencia en el CEDIS</span><b>${r.stock ? F(r.stock[1]) : 's/d'}</b></div></div>
@@ -5561,20 +5578,9 @@ document.addEventListener('keydown', e => {
           return `<tr><td class="m-ue">${E(l.ue)}</td><td class="right">${c ? F(c) + (d[2] ? ` <span class="pre-ant" title="La unidad registró 0 en el Registro de Consumos; se usa su último consumo reportado (${E(perTxt(d[2]))})">${E(perTxt(d[2]))}</span>` : '') : '<span class="m-dim">s/d</span>'}</td><td class="right">${d[1] == null ? '<span class="m-dim">s/d</span>' : F(d[1])}</td>
             <td class="right">${c ? F(N(d[1]) / c) : '—'}</td><td><input type="number" min="0" class="pre-in" value="${N(l.q)}" data-pre-q="${i}"${l.estado === 'ASIGNADA' ? ' disabled' : ''}>${(() => { const em = window.__emp ? window.__emp(p.sku, 0) : null; return em && (em.p || em.t > 1) && N(l.q) ? '<div class="pre-bul">' + window.__empBultos(N(l.q), em) + '</div>' : ''; })()}</td>
             <td class="right m-b">${c ? F((N(d[1]) + N(l.q)) / c) : '—'}</td><td><span class="m-est m-est-${es.c}">${E(es.t)}</span></td>
-            <td class="m-nw pre-acc-l">${es.t === 'Esperando F8' ? `<span class="pre-pedir"><button type="button" class="m-lnk pre-wa" data-pre-wa="${i}" title="Abre WhatsApp de la unidad con el mensaje escrito">WhatsApp</button><button type="button" class="m-lnk" data-pre-mail="${i}" title="${p.id && !p.sucio ? 'Envía el correo de solicitud de F8 a la unidad' : 'Guarde la preasignación para enviar el correo'}"${p.id && !p.sucio ? '' : ' disabled'}>Correo</button><button type="button" class="m-lnk" data-pre-f8="${i}" title="Copia el mensaje">Copiar</button></span>${l.pedida ? `<div class="pre-pedida">Pedida por correo ${E(l.pedida)}</div>` : ''}` : ''}${l.resp === 'SI' ? `<div class="pre-resp pre-resp-si" title="La unidad respondió con el botón del correo">✔ Sí la quiere${l.respFecha ? ' · ' + E(l.respFecha) : ''}</div>` : l.resp === 'NO' ? `<div class="pre-resp pre-resp-no" title="La unidad respondió con el botón del correo: puede repartir esta cantidad a otra unidad">✖ No la necesita${l.respFecha ? ' · ' + E(l.respFecha) : ''}</div>` : (l.pedida ? '<div class="pre-resp">Sin respuesta</div>' : '')}${l.estado !== 'ASIGNADA' ? `<button type="button" class="m-lnk" data-pre-del="${i}">Quitar</button>` : ''}</td></tr>`; }).join('')
+            <td class="m-nw pre-acc-l">${es.t === 'Esperando F8' ? `<span class="pre-pedir"><button type="button" class="m-lnk pre-wa" data-pre-wa="${i}" title="Abre WhatsApp de la unidad con el mensaje escrito">WhatsApp</button><button type="button" class="m-lnk" data-pre-mail="${i}" title="${p.id && !p.sucio ? 'Envía el correo de solicitud de F8 a la unidad' : 'Guarde la preasignación para enviar el correo'}"${p.id && !p.sucio ? '' : ' disabled'}>Correo</button><button type="button" class="m-lnk" data-pre-f8="${i}" title="Copia el mensaje">Copiar</button>${l.estado !== 'ASIGNADA' ? `<button type="button" class="m-lnk" data-pre-del="${i}">Quitar</button>` : ''}</span>${l.pedida ? `<div class="pre-pedida">Pedida por correo ${E(l.pedida)}${l.resp ? '' : ' · <span class="pre-sr">sin respuesta</span>'}</div>` : ''}` : ''}${l.resp === 'SI' ? `<div class="pre-resp pre-resp-si" title="La unidad respondió con el botón del correo">✔ Sí la quiere${l.respFecha ? ' · ' + E(l.respFecha) : ''}</div>` : l.resp === 'NO' ? `<div class="pre-resp pre-resp-no" title="La unidad respondió con el botón del correo: puede repartir esta cantidad a otra unidad">✖ No la necesita${l.respFecha ? ' · ' + E(l.respFecha) : ''}</div>` : (l.pedida && es.t !== 'Esperando F8' ? '<div class="pre-resp">Sin respuesta</div>' : '')}${l.estado !== 'ASIGNADA' && es.t !== 'Esperando F8' ? `<button type="button" class="m-lnk" data-pre-del="${i}">Quitar</button>` : ''}</td></tr>`; }).join('')
           || '<tr><td colspan="8" class="m-vacio">Agregue unidades con el buscador o con «Agregar las que consumen este renglón».</td></tr>'}
-        </tbody></table></div>
-        <label class="m-chk" style="margin-top:10px!important"><input type="checkbox" id="preApartar"${p.apartar ? ' checked' : ''}> Apartar en el Motor: mientras esté vigente, el Motor no le entrega estas cantidades a otras unidades cuando el tránsito ingrese.</label>
-        <div class="m-nota">Si vence sin F8, lo apartado vuelve al reparto normal del Motor. El estado «F8 recibida» se ve cuando la F8 de esa unidad está en la lista del paso 1 o en el corte.</div>
-        <div class="pre-acc" style="justify-content:flex-end">
-          <span class="pre-est ${p.sucio || !p.id ? 'pre-est-p' : 'pre-est-ok'}">${PRE.guardando ? 'Guardando en el servidor…' : p.sucio || !p.id ? 'Cambios sin guardar · quedan en este equipo hasta que guarde' : 'Guardada en el servidor · ' + E(p.actualizado || '') + ' (hora de Panamá) · ' + E(p.por || '')}</span>
-          ${p.id ? '<button type="button" class="m-btn m-btn-out" id="preAnular">Anular preasignación</button>' : ''}
-          ${(() => { const f = p.id && !p.sucio ? p.lineas.filter(l => estadoLinea(p, l).t === 'Esperando F8' && N(l.q) > 0 && !l.pedida).length : 0; return f ? `<button type="button" class="m-btn m-btn-out" id="prePedirTodas" title="Correo de solicitud de F8 a las unidades que aún no se les pidió">Pedir F8 a las que faltan (${f})</button>` : ''; })()}
-          <button type="button" class="m-btn m-btn-pri" id="preGuardar"${libres < 0 || PRE.guardando ? ' disabled' : ''}>Guardar preasignación</button></div>
-        ${p.id && !p.sucio ? `<div class="pre-acc pre-dir" style="justify-content:flex-end">
-          ${(() => { const g = PRE.planes.find(x => x.id === p.id); return g && g.notifDir ? `<span class="pre-dir-est">✉ Notificada a la Dirección ${E(g.notifDir)}</span>` : '<span class="pre-dir-est m-dim">Aún no se notifica a la Dirección</span>'; })()}
-          <button type="button" class="m-btn m-btn-out" id="preImprimir" title="Hoja del reparto para imprimir o guardar en PDF">🖨 Imprimir reparto</button>
-          <button type="button" class="m-btn m-btn-out" id="preNotificar" title="Correo a la Dirección (ALERTAS_CONFIG) con el reparto de este tránsito">${PRE.notifConfirmar === p.id ? '✉ Confirmar envío a la Dirección' : '✉ Notificar a la Dirección'}</button></div>` : ''}`;
+        </tbody></table></div>`;
     }
     // 01-dic-2026 · nota 49: el reparto para imprimir y para notificar a la Dirección (ALERTAS_CONFIG)
     function repartoDatos(p) {
