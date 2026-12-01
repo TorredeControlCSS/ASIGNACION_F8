@@ -458,6 +458,8 @@ body.m tbody tr:hover td{background:#f7faff}
 [data-theme="dark"] .m-pant-txt p{color:#cbd5e1}
 [data-theme="dark"] .m-subtabs{border-bottom-color:#24324d}
 [data-theme="dark"] .m-lt-rec{background:#123323;color:#9fe0b8}
+/* 01-dic-2026 · nota 49: imprimir y notificar el reparto a la Dirección */
+.pre-dir{border-top:1px dashed var(--m-borde,#d0d5dd);padding-top:10px;margin-top:8px}.pre-dir-est{font-size:12px;color:#1e5a9e;margin-right:auto}
 /* 26-nov-2026 · respuesta Sí/No de la unidad a la preasignación (botones del correo) */
 .pre-resp{font-size:11px;color:#667085;margin-top:2px}.pre-resp-si{color:#1b5e20;font-weight:700}.pre-resp-no{color:#b71c1c;font-weight:700}
 [data-theme="dark"] .pre-resp-si{color:#9fe0b8}[data-theme="dark"] .pre-resp-no{color:#ff9a9a}
@@ -5566,7 +5568,56 @@ document.addEventListener('keydown', e => {
           <span class="pre-est ${p.sucio || !p.id ? 'pre-est-p' : 'pre-est-ok'}">${PRE.guardando ? 'Guardando en el servidor…' : p.sucio || !p.id ? 'Cambios sin guardar · quedan en este equipo hasta que guarde' : 'Guardada en el servidor · ' + E(p.actualizado || '') + ' (hora de Panamá) · ' + E(p.por || '')}</span>
           ${p.id ? '<button type="button" class="m-btn m-btn-out" id="preAnular">Anular preasignación</button>' : ''}
           ${(() => { const f = p.id && !p.sucio ? p.lineas.filter(l => estadoLinea(p, l).t === 'Esperando F8' && N(l.q) > 0 && !l.pedida).length : 0; return f ? `<button type="button" class="m-btn m-btn-out" id="prePedirTodas" title="Correo de solicitud de F8 a las unidades que aún no se les pidió">Pedir F8 a las que faltan (${f})</button>` : ''; })()}
-          <button type="button" class="m-btn m-btn-pri" id="preGuardar"${libres < 0 || PRE.guardando ? ' disabled' : ''}>Guardar preasignación</button></div>`;
+          <button type="button" class="m-btn m-btn-pri" id="preGuardar"${libres < 0 || PRE.guardando ? ' disabled' : ''}>Guardar preasignación</button></div>
+        ${p.id && !p.sucio ? `<div class="pre-acc pre-dir" style="justify-content:flex-end">
+          ${(() => { const g = PRE.planes.find(x => x.id === p.id); return g && g.notifDir ? `<span class="pre-dir-est">✉ Notificada a la Dirección ${E(g.notifDir)}</span>` : '<span class="pre-dir-est m-dim">Aún no se notifica a la Dirección</span>'; })()}
+          <button type="button" class="m-btn m-btn-out" id="preImprimir" title="Hoja del reparto para imprimir o guardar en PDF">🖨 Imprimir reparto</button>
+          <button type="button" class="m-btn m-btn-out" id="preNotificar" title="Correo a la Dirección (ALERTAS_CONFIG) con el reparto de este tránsito">${PRE.notifConfirmar === p.id ? '✉ Confirmar envío a la Dirección' : '✉ Notificar a la Dirección'}</button></div>` : ''}`;
+    }
+    // 01-dic-2026 · nota 49: el reparto para imprimir y para notificar a la Dirección (ALERTAS_CONFIG)
+    function repartoDatos(p) {
+      const r = PRE.T.renglones[p.sku] || { ues: {} };
+      const filas = p.lineas.filter(l => N(l.q) > 0).map(l => { const d = (r.ues || {})[l.ue] || [0, null], c = N(d[0]);
+        return { ue: l.ue, consumo: c || 0, inv: d[1] == null ? '' : N(d[1]), q: N(l.q), cob: c ? Math.round((N(d[1]) + N(l.q)) / c * 10) / 10 : '', resp: l.resp || '', pedida: l.pedida || '', estado: l.estado || '' }; })
+        .sort((a, b) => b.q - a.q);
+      return { stock: r.stock ? N(r.stock[1]) : '', filas };
+    }
+    function repartoImprimir(p) {
+      const d = repartoDatos(p), tot = d.filas.reduce((s, f) => s + f.q, 0), m = String(p.transito || '').match(/^(\d{4})-(\d{2})-(\d{2})/), rec = /RECIBID/i.test(p.transito || '');
+      const fIng = m ? m[3] + '/' + m[2] + '/' + m[1] : '', hasta = /^\d{4}-\d{2}-\d{2}$/.test(p.hasta || '') ? p.hasta.split('-').reverse().join('/') : (p.hasta || '');
+      const resp = f => f.estado === 'ASIGNADA' ? '<b style="color:#1b5e20">Asignada</b>' : f.resp === 'SI' ? '<b style="color:#1b5e20">✔ Sí</b>' : f.resp === 'NO' ? '<b style="color:#b71c1c">✖ No</b>' : (f.pedida ? 'Sin respuesta' : 'No se le ha pedido');
+      const hoy = (() => { const z = new Date(Date.now() - 5 * 3600e3), d2 = n => String(n).padStart(2, '0'); return d2(z.getUTCDate()) + '/' + d2(z.getUTCMonth() + 1) + '/' + z.getUTCFullYear() + ' ' + d2(z.getUTCHours()) + ':' + d2(z.getUTCMinutes()); })();
+      const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reparto preasignado · ${E(p.sku)}</title><style>
+        @page{size:letter;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;color:#1d2939;font-size:12px;margin:0}
+        .h{background:#0b1f3a;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}.h img{width:40px;height:40px;border-radius:50%;background:#fff}
+        .h b{font-size:16px;display:block}.h span{font-size:11px;opacity:.85}table{border-collapse:collapse;width:100%}.k td{padding:5px 8px;border-bottom:1px solid #eee}.k td:first-child{background:#f4f6fa;width:32%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        .t th{background:#0b1f3a;color:#fff;padding:6px;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}.t td{padding:5px 6px;border-bottom:1px solid #e5e7eb}.r{text-align:right}.n{font-size:10.5px;color:#667085;margin-top:10px}
+        .f{margin-top:28px;display:flex;gap:40px}.f div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:11px;text-align:center}@media print{.np{display:none}}</style></head><body>
+        <div class="h"><img src="https://torrecontrolcss.org/ASIGNACION_F8/icons/icon-192.png" alt="CSS"><div><b>Reparto preasignado de tránsito</b><span>Dirección Nacional de Logística · CEDIS Panamá · ${E(hoy)}</span></div></div>
+        <p>Así se distribuirá el insumo cuando ingrese el tránsito:</p>
+        <table class="k"><tr><td>Renglón</td><td><b>${E(p.sku)}</b> · ${E(p.nombre || '')}</td></tr>
+          <tr><td>Tránsito</td><td>${fIng ? (rec ? 'Ingresó el ' : 'Ingreso estimado ') + '<b>' + fIng + '</b> · ' : ''}${F(p.cantTransito)} unidades · ${E(p.transito || '')}</td></tr>
+          <tr><td>Existencia actual CEDIS</td><td>${d.stock === '' ? 's/d' : F(d.stock)}</td></tr>
+          <tr><td>Preasignado / sin preasignar</td><td><b>${F(tot)}</b> en ${d.filas.length} unidades · ${F(N(p.cantTransito) - tot)} sin preasignar${hasta ? ' · vigente hasta ' + E(hasta) : ''}</td></tr></table>
+        <table class="t" style="margin-top:10px"><tr><th>Unidad</th><th class="r">Consumo mes</th><th class="r">Inventario UE</th><th class="r">Preasignado</th><th class="r">Cobertura después</th><th>Respuesta de la unidad</th></tr>
+          ${d.filas.map(f => `<tr><td>${E(f.ue)}</td><td class="r">${f.consumo ? F(f.consumo) : 's/d'}</td><td class="r">${f.inv === '' ? 's/d' : F(f.inv)}</td><td class="r"><b>${F(f.q)}</b></td><td class="r">${f.cob === '' ? '—' : F(f.cob) + ' meses'}</td><td>${resp(f)}</td></tr>`).join('')}</table>
+        <p class="n">La preasignación puede variar según la presentación o la cantidad que entregue el proveedor. Referencia ${E(p.id)} · preparado por ${E((window.__mUsuario && window.__mUsuario()) || p.por || '')}.</p>
+        <div class="f"><div>Preparado por (analista)</div><div>Revisado por</div></div>
+        <p class="np" style="text-align:center;margin-top:18px"><button onclick="window.print()" style="padding:8px 18px;font-weight:bold">Imprimir o guardar en PDF</button></p>
+        <script>setTimeout(()=>window.print(),400)<\/script></body></html>`;
+      const w = window.open('', '_blank'); if (!w) return toast('<b>El navegador bloqueó la ventana.</b> Permita ventanas emergentes para este sitio e intente de nuevo.', 9000);
+      w.document.open(); w.document.write(html); w.document.close();
+    }
+    async function repartoNotificar(p) {
+      if (PRE.notifConfirmar !== p.id) { PRE.notifConfirmar = p.id; pintar(); setTimeout(() => { if (PRE.notifConfirmar === p.id) { PRE.notifConfirmar = null; pintar(); } }, 8000); return; }
+      PRE.notifConfirmar = null; const b = document.getElementById('preNotificar'); if (b) { b.disabled = true; b.textContent = 'Enviando…'; }
+      try {
+        const r = await window.__mPostSeguro('motorPreNotificar', Object.assign({ id: p.id }, repartoDatos(p)));
+        if (!r || !r.success) throw new Error(r && r.error || 'Sin respuesta');
+        if (r.planes) PRE.planes = r.planes;
+        toast('<b>Reparto notificado a la Dirección</b> · ' + E(r.enviados) + ' destinatarios.' + (r.aviso ? ' ' + E(r.aviso) : ''), 8000);
+      } catch (e) { toast('<b>No se envió.</b> ' + E(e.message || e), 9000); }
+      pintar();
     }
     const sucio = () => { if (PRE.bor) { PRE.bor.sucio = true; guardarBorrador(); } };
     function repartir(met) {
@@ -5685,6 +5736,8 @@ document.addEventListener('keydown', e => {
       else if (b.dataset.preWa !== undefined) pedirWA(Number(b.dataset.preWa));
       else if (b.dataset.preMail !== undefined) pedirCorreo(Number(b.dataset.preMail));
       else if (b.id === 'prePedirTodas') pedirCorreo(null);
+      else if (b.id === 'preImprimir') { const p = planActual(); if (p) repartoImprimir(p); }
+      else if (b.id === 'preNotificar') { const p = planActual(); if (p) repartoNotificar(p); }
       else if (b.dataset.preVista) { PRE.vista = b.dataset.preVista; try { localStorage.setItem('motor_pre_vista', PRE.vista); } catch (e) {} pintar(); }
       else if (b.id === 'preSug' && p) { const r = PRE.T.renglones[p.sku] || { ues: {} }; let n = 0;
         const cons = Object.keys(r.ues || {}).filter(u => N(r.ues[u][0]) > 0 && U(u).indexOf('CEDIS PANAMA') !== 0), fuera = cons.filter(u => !deAqui(u));
