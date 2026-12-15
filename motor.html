@@ -384,6 +384,10 @@ body.m tbody tr:hover td{background:#f7faff}
 .m-lt-tbl tr.m-lt-on td{background:#f3f9f5}
 .m-lt-cant{width:84px;text-align:right;padding:3px 5px;border:1px solid #cdd6e2;border-radius:6px;font-size:12px}
 .m-lt-cant:disabled{background:transparent;border-color:transparent;color:#9aa6b4}
+.lt-cero{display:flex;align-items:center;gap:10px;background:#fdeceb;color:#8a1f17;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.lt-cero[hidden]{display:none}.lt-cero-tx{flex:1;min-width:0}
+.lt-cero button{border:1px solid #e8b4ae;background:#fff;color:#8a1f17;border-radius:8px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.lt-cero-tag{display:inline-block;background:#fdeceb;color:#8a1f17;border-radius:6px;padding:0 6px;font-size:11px;font-weight:600}
+[data-theme="dark"] .lt-cero{background:#3b1a1a;color:#f3b4ae}[data-theme="dark"] .lt-cero button{background:#0b1324;color:#f3b4ae;border-color:#5b2a2a}
 .m-lt-aviso{margin-top:8px;background:#fff4d6;border-radius:8px;padding:7px 10px;font-size:13px;color:#7a5200}
 [data-theme="dark"] .m-lt-aviso{background:#3a2e10;color:#f5d48a}
 .m-lt-modo{display:flex;flex-direction:column;gap:6px;margin:12px 0}
@@ -812,6 +816,7 @@ tr.m-lt-g-inm td{background:#fff1e6!important}
       <div id="view_lista" class="view" style="display:none">
         <div class="pre-ban" id="preBanP1" hidden></div>
         <div class="lt-inm" id="ltInmBan" role="status" aria-live="polite" hidden></div>
+        <div class="lt-cero" id="ltCeroBan" role="status" hidden></div>
         <div class="lt-vent" id="ltVentBan" hidden></div>
         <div class="m-lt-bar">
           <div class="m-f m-f-dias lt-per"><label title="Por fecha de la Forma 8 o por la fecha en que ventanilla confirmó que llegó">Período</label>
@@ -4528,7 +4533,7 @@ document.addEventListener('keydown', e => {
     const q = ltEl('ltQ').value.trim().toLowerCase(), oc = ltEl('ltOcultarAsig').checked, soloSel = ltEl('ltSoloSel').checked;
     const soloPre = !!(ltEl('ltSoloPre') && ltEl('ltSoloPre').checked) && !!window.__preDe;
     return LT.filas.filter(f => (!ue || f.ue === ue) && (!ce || f.cedis === ce) && (!ca || f.cat === ca) && (!ti || f.tipo === ti)
-      && (!rc || (rc === 'si' ? !!f.rec : !f.rec)) && (!LT.soloInm || !!f.inm)
+      && (!rc || (rc === 'si' ? !!f.rec : !f.rec)) && (!LT.soloInm || !!f.inm) && (!LT.soloCero || !(f.sol > 0))
       && (!oc || !f.asig || LT.sel.has(f.k)) && (!soloSel || LT.sel.has(f.k)) && (!soloPre || !!window.__preDe(f.sku, f.ue))
       && (!q || String(f.f8).toLowerCase().includes(q) || String(f.sku).includes(q) || String(f.sum).toLowerCase().includes(q)));
   }
@@ -4543,6 +4548,7 @@ document.addEventListener('keydown', e => {
     try { ltVentBanner(); } catch (e) {}   // 18-nov-2026 · aviso de recepción en ventanilla
     // 9-nov · se dibujan pocas filas (400, y más con un botón): dibujar 2.500 tardaba ~1,3 s por clic.
     try { ltInmBanner(); } catch (e) {}   // 26-nov-2026 · despacho inmediato
+    try { ltCeroBanner(); } catch (e) {}   // 15-dic-2026 · renglones pedidos en 0
     const rows = ltFiltradas().sort((a, b) => (b.inm ? 1 : 0) - (a.inm ? 1 : 0)), LIM = LT.lim || 400, tb = ltEl('ltTabla').querySelector('tbody');
     const porF8 = new Map();
     rows.slice(0, LIM).forEach(f => { if (!porF8.has(f.f8)) porF8.set(f.f8, []); porF8.get(f.f8).push(f); });
@@ -4570,7 +4576,7 @@ document.addEventListener('keydown', e => {
           <td class="m-col-doc">${mEsc(f.f8).replace(/-/g, '-<wbr>')}</td><td class="m-col-fecha">${ltFmtF(f.fecha)}</td><td>${mEsc(f.tipo)}</td>
           <td class="m-ue">${mEsc(f.ue)}</td><td>${mEsc(f.cat)}</td><td class="m-mono m-nw">${mEsc(f.sku)}</td>
           <td class="m-sum">${ltIconos(sk)}${mEsc(f.sum)}</td><td>${mEsc(sk ? sk[7] : '')}</td>
-          <td class="right">${fmt(f.sol)}</td>
+          <td class="right${f.sol > 0 ? '' : ' m-cel m-cel-bad'}"${f.sol > 0 ? '' : ' title="SALMI trae este renglón pedido en 0: no se envía si no se le escribe una cantidad"'}>${fmt(f.sol)}${f.sol > 0 ? '' : '<br><span class="lt-cero-tag">Pidió 0</span>'}</td>
           <td class="right"><input class="m-lt-cant" type="number" min="0" step="1" data-k="${mEsc(f.k)}" value="${s ? s.cant : f.sol}" ${s ? '' : 'disabled'}></td>
           <td class="right m-col-stock">${net == null ? '<span class="m-dim">—</span>' : fmt(net)}</td>
           <td class="right m-cel ${alcanza}" title="Existencia con vencimiento de 60 días o más">${util == null ? '—' : fmt(util)}</td>
@@ -4654,6 +4660,19 @@ document.addEventListener('keydown', e => {
       + `<button type="button" id="ltInmSolo">${LT.soloInm ? 'Ver todas' : 'Ver solo las inmediatas'}</button>`;
   }
   document.addEventListener('click', ev => { if (!ev.target.closest('#ltInmSolo')) return; LT.soloInm = !LT.soloInm; ltPintar(); });
+  // 15-dic-2026 · SALMI trae renglones pedidos en 0 (o menos). No se pueden enviar a F8_DETALLE: se avisan aquí
+  // para que el analista los vea antes de seleccionar (y, si corresponde, escriba la cantidad o avise a la unidad).
+  function ltCeroBanner() {
+    const el = ltEl('ltCeroBan'); if (!el) return;
+    const v = (LT.filas || []).filter(f => !(f.sol > 0) && !f.asig);
+    if (!v.length) { el.hidden = true; LT.soloCero = false; return; }
+    const g = new Map(); v.forEach(f => { const o = g.get(f.f8) || { a: f, n: 0 }; o.n++; g.set(f.f8, o); });
+    const lin = [...g.values()].slice(0, 4).map(o => `<b>${mEsc(o.a.f8)}</b> · ${mEsc(o.a.ue)} · ${o.n} ${o.n === 1 ? 'renglón' : 'renglones'}`).join('<br>');
+    el.hidden = false;
+    el.innerHTML = `<div class="lt-cero-tx"><b>${fmt(v.length)} ${v.length === 1 ? 'renglón pedido' : 'renglones pedidos'} en 0 en ${g.size} ${g.size === 1 ? 'Forma 8' : 'Formas 8'}</b> · vienen así de SALMI y no se envían a la lista de trabajo; si deben ir, escriba la cantidad al seleccionarlos.<br>${lin}${g.size > 4 ? '<br>y ' + (g.size - 4) + ' F8 más' : ''}</div>`
+      + `<button type="button" id="ltCeroSolo">${LT.soloCero ? 'Ver todas' : 'Ver solo estos'}</button>`;
+  }
+  document.addEventListener('click', ev => { if (!ev.target.closest('#ltCeroSolo')) return; LT.soloCero = !LT.soloCero; ltPintar(); });
   // 18-nov-2026 · Lo que el equipo registra en la ventanilla (panel de confirmación de recepción) se ve aquí.
   function ltVentBanner() {
     const el = ltEl('ltVentBan'); if (!el) return;
