@@ -384,6 +384,8 @@ body.m tbody tr:hover td{background:#f7faff}
 .m-lt-tbl tr.m-lt-on td{background:#f3f9f5}
 .m-lt-cant{width:84px;text-align:right;padding:3px 5px;border:1px solid #cdd6e2;border-radius:6px;font-size:12px}
 .m-lt-cant:disabled{background:transparent;border-color:transparent;color:#9aa6b4}
+.m-lt-aviso{margin-top:8px;background:#fff4d6;border-radius:8px;padding:7px 10px;font-size:13px;color:#7a5200}
+[data-theme="dark"] .m-lt-aviso{background:#3a2e10;color:#f5d48a}
 .m-lt-modo{display:flex;flex-direction:column;gap:6px;margin:12px 0}
 .m-lt-modo .m-chk{white-space:normal!important}
 .m-lt-l{display:block;font-size:12px;font-weight:600;color:#5a6878;margin:6px 0 4px}
@@ -4750,17 +4752,24 @@ document.addEventListener('keydown', e => {
   }
 
   // ---------- Enviar a F8_DETALLE ----------
+  // 15-dic-2026 · nota 52-54: SALMI trae a veces líneas con cantidad 0 (p. ej. 8035-2026-2-3300). El servidor
+  // rechaza todo el envío si una línea viene incompleta, así que esas líneas se apartan aquí y se avisan.
+  const ltValida = s => Number(s.cant) > 0 && !!s.fecha && !!String(s.punto || '').trim() && !!String(s.tipo || '').trim();
   function ltAbrirEnvio() {
-    const sel = [...LT.sel.values()]; if (!sel.length) return;
+    const todas = [...LT.sel.values()]; if (!todas.length) return;
+    const sel = todas.filter(ltValida), malas = todas.filter(s => !ltValida(s));
     const f8 = new Set(sel.map(s => s.f8)), ue = [...new Set(sel.map(s => s.punto))];
     const act = LT.actual || [];
     ltEl('ltEnvioRes').innerHTML = `Va a enviar <b>${fmt(sel.length)}</b> líneas de <b>${fmt(f8.size)}</b> Formas 8 (${mEsc(ue.slice(0, 6).join(', '))}${ue.length > 6 ? ' y ' + (ue.length - 6) + ' más' : ''}).<br>
       Hoy F8_DETALLE tiene <b>${fmt(act.length)}</b> líneas. Antes de escribir se guarda una copia en F8_DETALLE_RESPALDO.`;
+    if (malas.length) ltEl('ltEnvioRes').innerHTML += `<div class="m-lt-aviso">No se envían <b>${fmt(malas.length)}</b> línea${malas.length === 1 ? '' : 's'} con cantidad 0 o datos incompletos (vienen así de SALMI): ${mEsc(malas.slice(0, 5).map(m => m.f8 + ' · ' + m.sku + (Number(m.cant) > 0 ? '' : ' (cant. 0)')).join(', '))}${malas.length > 5 ? ' y ' + (malas.length - 5) + ' más' : ''}. Si deben ir, corrija la cantidad en la tabla.</div>`;
+    if (!sel.length) { ltEl('ltEnvioOk').disabled = true; ltEl('ltEnvio').style.display = 'block'; ltEl('ltEnvioMsg').textContent = ''; return; }
     ltEl('ltEnvioOk').disabled = false; ltEl('ltEnvioOk').textContent = 'Enviar a la lista de trabajo';
     ltEl('ltEnvioMsg').textContent = ''; ltEl('ltEnvio').style.display = 'block';
   }
   async function ltEnviar() {
-    const sel = [...LT.sel.values()], modo = document.querySelector('input[name=ltModo]:checked').value;
+    const sel = [...LT.sel.values()].filter(ltValida), modo = document.querySelector('input[name=ltModo]:checked').value;
+    if (!sel.length) return;
     const b = ltEl('ltEnvioOk'); b.disabled = true; b.textContent = 'Enviando…'; ltEl('ltEnvioMsg').textContent = '';
     try {
       const r = await window.__mPostSeguro('motorCargarDetalle', { modo, nota: ltEl('ltNotaEnvio').value.trim(),
