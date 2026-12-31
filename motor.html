@@ -384,6 +384,8 @@ body.m tbody tr:hover td{background:#f7faff}
 .m-lt-tbl tr.m-lt-on td{background:#f3f9f5}
 .m-lt-cant{width:84px;text-align:right;padding:3px 5px;border:1px solid #cdd6e2;border-radius:6px;font-size:12px}
 .m-lt-cant:disabled{background:transparent;border-color:transparent;color:#9aa6b4}
+.m-lt-vent{display:inline-block;margin-left:6px;background:#e8f0fb;color:#1d4f91;border-radius:6px;padding:0 7px;font-size:11.5px;font-weight:600}
+[data-theme="dark"] .m-lt-vent{background:#1e2f4d;color:#a9c7f5}
 .lt-cero{display:flex;align-items:center;gap:10px;background:#fdeceb;color:#8a1f17;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.lt-cero[hidden]{display:none}.lt-cero-tx{flex:1;min-width:0}
 .lt-cero button{border:1px solid #e8b4ae;background:#fff;color:#8a1f17;border-radius:8px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .lt-cero-tag{display:inline-block;background:#fdeceb;color:#8a1f17;border-radius:6px;padding:0 6px;font-size:11px;font-weight:600}
@@ -4495,13 +4497,13 @@ document.addEventListener('keydown', e => {
       const c = p.cols, ix = n => c.indexOf(n), D = p.dic || {}, dv = (t, i) => (D[t] || [])[i] || '';
       // "Ya asignada" viene dentro de pendientes.json (columna ASIG). Solo si el archivo es de la versión
       // anterior se recurre a historial.json (20 MB); deja de pasar en cuanto el Motor republica.
-      const iA = ix('ASIG'), asig = iA >= 0 ? null : await ltHistorialAsignadas(), iR = ix('RECIBIDA');
+      const iA = ix('ASIG'), asig = iA >= 0 ? null : await ltHistorialAsignadas(), iR = ix('RECIBIDA'), iFu = ix('FUENTE');   // 31-dic-2026 · FUENTE 'V' = solo en ventanilla
       const esTransf = t => /TRA(N)?SFERENCIA/i.test(String(t || ''));
       LT_TODAS = p.filas.map(a => {
         const k = ltKey(a[ix('F8_ID')], a[ix('SKU')]), punto = dv('punto', a[ix('UNIDAD_SALMI')]);
         return { k, f8: a[ix('F8_ID')], fecha: a[ix('FECHA_F8')], tipo: dv('tipo', a[ix('TIPO')]), punto, ue: dv('ue', a[ix('UNIDAD')]) || punto,
           cat: dv('cat', a[ix('CATEG')]), cedis: dv('cedis', a[ix('CEDIS')]), sku: a[ix('SKU')], sum: (p.nombres || {})[a[ix('SKU')]] || '',
-          sol: +a[ix('SOLICITADO')] || 0, asig: (iA >= 0 ? a[iA] : asig.get(k)) || '', rec: (iR >= 0 ? a[iR] : '') || '', enLista: false };
+          sol: +a[ix('SOLICITADO')] || 0, asig: (iA >= 0 ? a[iA] : asig.get(k)) || '', rec: (iR >= 0 ? a[iR] : '') || '', vent: iFu >= 0 && a[iFu] === 'V', enLista: false };
       }).filter(f => !esTransf(f.tipo));   // las transferencias son entre unidades: el Motor no las asigna
       LT.skus = p.skus || {};
       LT.maestro = p.maestro || {}; LT.unidades = p.unidades || []; LT.manVent = p.manuales || [];
@@ -4565,7 +4567,7 @@ document.addEventListener('keydown', e => {
       let h = '';
       const a = ls[0], nSel = ls.filter(x => LT.sel.has(x.k)).length;
       h += `<tr class="m-lt-g${a.inm ? ' m-lt-g-inm' : ''}"><td><input type="checkbox" data-f8="${mEsc(f8)}" ${nSel === ls.length ? 'checked' : ''} ${nSel && nSel < ls.length ? 'data-medio="1"' : ''}></td>
-        <td colspan="16"><b>${mEsc(f8)}</b> · ${ltFmtF(a.fecha)} · ${mEsc(a.tipo)} · <b>${mEsc(a.ue)}</b>${a.cat ? ' · ' + mEsc(a.cat) : ''}${a.cedis ? ' · suple ' + mEsc(a.cedis) : ''}${a.inm ? ' <span class="m-lt-inm" title="La persona de la unidad espera en ventanilla">⚡ Despacho inmediato' + (ltInmMin(a) != null ? ' · ' + ltInmMin(a) + ' min' : '') + '</span>' : ''}${a.rec ? ' <span class="m-lt-rec">Recibida en ventanilla ' + ltFmtF(a.rec).slice(0, 5) + (a.recHora ? ' ' + a.recHora : '') + '</span>' : ''}${a.manual ? '<span class="m-lt-man-tag">Manual</span>' : ''}
+        <td colspan="16"><b>${mEsc(f8)}</b> · ${ltFmtF(a.fecha)} · ${mEsc(a.tipo)} · <b>${mEsc(a.ue)}</b>${a.cat ? ' · ' + mEsc(a.cat) : ''}${a.cedis ? ' · suple ' + mEsc(a.cedis) : ''}${a.inm ? ' <span class="m-lt-inm" title="La persona de la unidad espera en ventanilla">⚡ Despacho inmediato' + (ltInmMin(a) != null ? ' · ' + ltInmMin(a) + ' min' : '') + '</span>' : ''}${a.rec ? ' <span class="m-lt-rec">Recibida en ventanilla ' + ltFmtF(a.rec).slice(0, 5) + (a.recHora ? ' ' + a.recHora : '') + '</span>' : ''}${a.manual ? '<span class="m-lt-man-tag">Manual</span>' : ''}${a.vent ? ' <span class="m-lt-vent" title="Recibida en ventanilla; el reporte de SALMI todavía no la trae (o la trae sin fecha). Las líneas vienen de la ventanilla y se cruzan solas cuando llegue el reporte.">Fuente: ventanilla · aún no en SALMI</span>' : ''}
         <span class="m-dim m-lt-gn" data-gn="${mEsc(f8)}"> · ${ls.length} líneas${nSel ? ' · ' + nSel + ' seleccionadas' : ''}</span></td></tr>`;
       ls.forEach(f => {
         const sk = LT.skus[f.sku], s = LT.sel.get(f.k), net = sk ? sk[0] : null, util = sk ? sk[1] : null;
