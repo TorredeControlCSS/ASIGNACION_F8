@@ -218,6 +218,9 @@
   .cap-save{background:var(--verde);color:#fff;}
   .cap-recheck{background:#d6e4f0;color:#0C447C;border:1px solid #0C447C !important;}
   .cap-nota{font-size:11px;color:var(--sub);margin:0 0 8px;}
+  /* 01-ene-2027 · código fuera del catálogo de MAESTROS_DINALOG: se permite, pero se marca */
+  .cap-row input.fuera{border-color:#c0392b;background:#fdecea;}
+  .cap-row .c-grp{font-size:10.5px;color:var(--sub);}
   .cap-nota b{color:var(--azul2);}
   /* Bloque de duda: no está en SALMI. Puede ser desfase o envío no hecho. */
   .cap-duda{background:#e8f0fb;}
@@ -1117,16 +1120,67 @@ function dLimpiar(){
 }
 
 /* --- Captura de renglones de una F8 sin detalle --- */
+/* 01-ene-2027 · CATÁLOGO DE RENGLONES (MAESTROS_DINALOG · MAESTRO_EMPAQUE, publicado en renglones.json).
+   Pedido del analista: al capturar los renglones de una F8 manual, buscar por código o por nombre y que el
+   renglón se llene solo. Se carga una vez; si no carga, la captura sigue funcionando como antes (a mano). */
+let CAT_REN = null;            // { cod: [suministro, grupo] }
+let CAT_POR_NOMBRE = null;     // { SUMINISTRO EN MAYÚSCULAS: cod }
+function catCargar_(){
+  if (CAT_REN) return Promise.resolve(CAT_REN);
+  return fetch('renglones.json?t=' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(d => {
+    CAT_REN = {}; CAT_POR_NOMBRE = {};
+    const dc = document.createElement('datalist'); dc.id = 'dlRenCod';
+    const dn = document.createElement('datalist'); dn.id = 'dlRenNom';
+    let hc = '', hn = '';
+    const esc = x => String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    (d.r || []).forEach(x => {
+      CAT_REN[x[0]] = [x[1], x[2]]; if (x[1]) CAT_POR_NOMBRE[x[1].toUpperCase()] = x[0];
+      hc += `<option value="${esc(x[0])}">${esc(x[1])}</option>`;
+      if (x[1]) hn += `<option value="${esc(x[1])}">${esc(x[0])}</option>`;
+    });
+    dc.innerHTML = hc; dn.innerHTML = hn;
+    document.body.appendChild(dc); document.body.appendChild(dn);
+    return CAT_REN;
+  }).catch(() => { CAT_REN = null; return null; });
+}
+function catEnlazar_(d){
+  const iC = d.querySelector('.c-cod'), iS = d.querySelector('.c-sum'), iQ = d.querySelector('.c-sol'), g = d.querySelector('.c-grp');
+  const marcar = () => {
+    const c = iC.value.trim();
+    if (!CAT_REN || !c) { iC.classList.remove('fuera'); iC.title = ''; if (g) g.textContent = ''; return; }
+    const x = CAT_REN[c];
+    if (x) { iC.classList.remove('fuera'); iC.title = ''; if (g) g.textContent = x[1] || ''; }
+    else { iC.classList.add('fuera'); iC.title = 'Este código no está en el catálogo de MAESTROS_DINALOG. Verifíquelo; se puede guardar igual.'; if (g) g.textContent = 'fuera de catálogo'; }
+  };
+  iC.addEventListener('input', () => {
+    const x = CAT_REN && CAT_REN[iC.value.trim()];
+    if (x) { iS.value = x[0]; marcar(); iQ.focus(); } else marcar();
+  });
+  iC.addEventListener('blur', marcar);
+  iS.addEventListener('input', () => {
+    const c = CAT_POR_NOMBRE && CAT_POR_NOMBRE[iS.value.trim().toUpperCase()];
+    if (c) { iC.value = c; marcar(); iQ.focus(); }
+  });
+  iQ.addEventListener('keydown', e => {   // Enter en la cantidad: renglón nuevo, listo para el siguiente código
+    if (e.key !== 'Enter') return; e.preventDefault();
+    const box = d.closest('.cap-box'); const f8 = box && box.id ? box.id : null;
+    const btn = box && box.querySelector('.cap-add'); if (btn) btn.click();
+    const filas = box ? box.querySelectorAll('.caprows .cap-row') : []; const ult = filas[filas.length - 1];
+    if (ult) { const c = ult.querySelector('.c-cod'); if (c) c.focus(); }
+  });
+}
 function dAddRow(f8){
   const box=document.querySelector('#cap_'+f8.replace(/[^\w]/g,'_')+' .caprows');
   if(!box) return;
   const d=document.createElement('div');
   d.className='cap-row';
-  d.innerHTML=`<input type="text" placeholder="Código renglón" class="c-cod" autocomplete="off"/>
-    <input type="text" placeholder="Suministro (opcional)" class="c-sum" autocomplete="off"/>
+  d.innerHTML=`<input type="text" placeholder="Código o busque…" class="c-cod" autocomplete="off" list="dlRenCod"/>
+    <input type="text" placeholder="Suministro: escriba el nombre para buscar" class="c-sum" autocomplete="off" list="dlRenNom"/>
     <input type="text" placeholder="0" class="c-sol n" inputmode="numeric"/>
-    <span></span>`;
+    <span class="c-grp"></span>`;
   box.appendChild(d);
+  catEnlazar_(d);
+  catCargar_();
 }
 
 async function dGuardar(f8){
