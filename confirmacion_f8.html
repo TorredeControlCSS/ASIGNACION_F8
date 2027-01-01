@@ -164,6 +164,32 @@
   .log-row .ndoc{font-family:Consolas,monospace;font-weight:700;color:var(--azul2);}
   .log-row .ok{color:var(--verde);font-weight:700;font-size:11px;}
   .log-row .n{font-family:Consolas,monospace;text-align:right;}
+  /* 01-ene-2027 · captura manual en un paso */
+  .mf-head{display:grid;grid-template-columns:190px 120px 140px 1fr;gap:8px;margin-bottom:4px;font-size:10px;text-transform:uppercase;color:var(--sub);letter-spacing:.3px;}
+  .mf-row1{display:grid;grid-template-columns:190px 120px 140px 1fr;gap:8px;}
+  .mf-row1 input,.mf-row1 select{padding:7px 8px;border:1px solid var(--bord);font-size:12.5px;width:100%;}
+  .mf-row1 #mNdoc{font-family:Consolas,monospace;font-weight:700;color:var(--azul2);}
+  .mf-aviso{margin:8px 0 0;font-size:12.5px;line-height:1.45;}
+  .mf-aviso .box{padding:8px 12px;border-radius:8px;}
+  .mf-aviso .warn{background:#fff4e0;color:#7a4b00;} .mf-aviso .info{background:#e8f0fb;color:#0C447C;}
+  .mf-aviso button{margin:6px 6px 0 0;padding:5px 10px;font-size:12px;border:1px solid currentColor;background:#fff;color:inherit;cursor:pointer;border-radius:6px;}
+  .mf-lh{display:grid;grid-template-columns:140px 1fr 110px 170px 92px 26px;gap:8px;margin:16px 0 4px;font-size:10px;text-transform:uppercase;color:var(--sub);letter-spacing:.3px;}
+  .mf-l{display:grid;grid-template-columns:140px 1fr 110px 170px 92px 26px;gap:8px;align-items:center;margin-bottom:6px;}
+  .mf-l input{padding:6px 8px;border:1px solid var(--bord);font-size:12px;width:100%;}
+  .mf-l input.n{text-align:right;font-family:Consolas,monospace;}
+  .mf-l input.fuera{border-color:#c0392b;background:#fdecea;}
+  .mf-l .g{font-size:11px;color:var(--sub);}
+  .mf-l .g.pap{background:#eef0f3;border-radius:6px;padding:2px 6px;color:#4a5563;}
+  .mf-l label{font-size:11.5px;color:#4a5563;display:flex;gap:4px;align-items:center;cursor:pointer;}
+  .mf-l .x{border:none;background:none;color:var(--sub);cursor:pointer;font-size:15px;}
+  .mf-foot{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;}
+  .mf-foot .res{font-size:12px;color:var(--sub);}
+  .mf-foot #btnManualSave{margin-left:auto;padding:9px 16px;background:var(--verde);color:#fff;border:none;font-weight:700;cursor:pointer;font-size:13px;}
+  .mf-add{padding:6px 12px;background:#dfe4ea;color:var(--azul2);border:none;font-weight:700;font-size:12px;cursor:pointer;}
+  .conc-tag{font-size:8px;font-weight:700;padding:1px 5px;background:#e1f5ee;color:#085041;margin-left:6px;vertical-align:middle;}
+  .pap-tag{font-size:8px;font-weight:700;padding:1px 5px;background:#eef0f3;color:#4a5563;margin-left:6px;vertical-align:middle;}
+  .conc-undo{font-size:10px;border:1px solid #0C447C;background:#fff;color:#0C447C;padding:1px 6px;margin-left:6px;cursor:pointer;border-radius:4px;}
+  .conc-dif{display:block;font-size:10px;color:#854F0B;}
   .origen-tag{font-size:8px;font-weight:700;padding:1px 5px;background:#faeeda;color:#854F0B;margin-left:6px;vertical-align:middle;}
 
   /* ===== Recepción del día — reemplaza la pestaña-día del libro paralelo ===== */
@@ -269,6 +295,7 @@
   .d-estado.on{display:flex;gap:10px;align-items:center;}
   .d-estado.run{background:#e1ecf8;color:#24589a;} .d-estado.ok{background:#e0f2e6;color:#23703b;}
   .d-estado.err{background:#fbe4e4;color:#9b2c2c;}
+  .d-estado.info{background:#eef3f9;color:#24589a;} .d-estado a{color:inherit;font-weight:700;}
   .d-estado .x{margin-left:auto;cursor:pointer;font-weight:700;padding:0 6px;}
   /* 26-nov-2026 · video tutorial */
   .topbar .vid-btn{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:8px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer}
@@ -365,7 +392,7 @@
       <span class="chip" data-p="ALTO" onclick="dToggleChip(this)">ALTO</span>
       <span class="chip" data-p="MEDIO" onclick="dToggleChip(this)">MEDIO</span>
       <span class="chip" data-p="MANUAL" onclick="dToggleChip(this)">MANUAL</span>
-      <button id="dRefresh" class="btn-ref" onclick="dReintentar()" title="Vuelve a consultar SALMI y resuelve las F8 pendientes">↻ Recargar SALMI</button>
+      <button id="dRefresh" class="btn-ref" onclick="dReintentar()" title="Busca las F8 sin detalle en el último Periodo de Solicitudes cargado (no trae nada nuevo de SALMI)">↻ Buscar en el último SALMI cargado</button>
       <button id="dClear" class="btn-clr" onclick="dLimpiar()">Limpiar filtros</button>
     </div>
 
@@ -375,25 +402,24 @@
   </div><!-- fin paneDia -->
 
   <div class="tabpane" id="paneManual">
-    <p class="manual-hint">Captura de F8 que llegan físicamente pero no están en el sistema (Grupo 9 y 10, o UE pendientes de instalación). Cada F8 es única por grupo. Se registran directo en el buffer.</p>
-
-    <div class="entry-head">
-      <span>Nº Doc</span><span>Tipo</span><span>Fecha</span>
-      <span>Unidad Ejecutora</span><span>Grupo</span><span class="r">Solicitado</span><span></span>
-    </div>
-    <div class="entry-row">
-      <input type="text" id="mNdoc" placeholder="8085-2026-1-305 (ejemplo)" autocomplete="off"/>
+    <p class="manual-hint">Capture aquí las Formas 8 que llegan físicamente y no aparecen en SALMI. El encabezado y los renglones se guardan juntos. La papelería queda registrada pero no pasa por el Motor.</p>
+    <div class="mf-head"><span>Nº Doc</span><span>Tipo</span><span>Fecha F8</span><span>Unidad ejecutora</span></div>
+    <div class="mf-row1">
+      <input type="text" id="mNdoc" placeholder="8085-2026-1-305" autocomplete="off"/>
       <select id="mTipo"><option>Urgencia</option><option>Mensual</option><option>Otro</option></select>
       <input type="date" id="mFecha"/>
       <select id="mUE"><option value="">— Seleccione —</option></select>
-      <select id="mGrupo"><option value="">— Grupo —</option></select>
-      <input type="text" id="mSol" placeholder="0" inputmode="numeric" class="r"/>
-      <button id="btnManualSave" title="Registrar en buffer">✔ Registrar</button>
     </div>
-    <label class="inm-sw entry-inm" title="Márquelo solo cuando la persona de la unidad espera en ventanilla para llevarse lo asignado."><input type="checkbox" id="mInm"><span class="sw" aria-hidden="true"></span><span><b>⚡ Despacho inmediato</b>La persona de la unidad espera en ventanilla</span></label>
-    <div class="entry-warn" id="mWarn"></div>
-
-    <div class="entry-log-head">Registradas en esta sesión</div>
+    <div class="mf-aviso" id="mAviso" aria-live="polite"></div>
+    <div class="mf-lh"><span>Código</span><span>Suministro</span><span style="text-align:right">Cantidad</span><span>Grupo</span><span>Papelería</span><span></span></div>
+    <div id="mRows"></div>
+    <div class="mf-foot">
+      <button class="mf-add" id="mAdd">+ Renglón</button>
+      <span class="res" id="mResumen"></span>
+      <label class="inm-sw entry-inm" title="Márquelo solo cuando la persona de la unidad espera en ventanilla para llevarse lo asignado."><input type="checkbox" id="mInm"><span class="sw" aria-hidden="true"></span><span><b>⚡ Despacho inmediato</b>La persona de la unidad espera en ventanilla</span></label>
+      <button id="btnManualSave">✔ Registrar Forma 8 con sus renglones</button>
+    </div>
+    <div class="entry-log-head" style="margin-top:18px">Registradas en esta sesión</div>
     <div id="manualLog" class="entry-log"><div class="entry-log-empty">Aún no has registrado F8 en esta sesión.</div></div>
   </div><!-- fin paneManual -->
 
@@ -808,97 +834,140 @@ function switchTab(which){
   if(which==='dia' && !DIA_CARGADO) dCargar();
 }
 
-/* ===== Captura manual (fila de producción, un grupo por F8) ===== */
+/* ===== 01-ene-2027 · CAPTURA MANUAL EN UN PASO (encabezado + renglones) =====
+   Antes: encabezado aquí y renglones después en «Recepción del día» → 444 de 757 F8 manuales quedaron sin
+   renglones y nunca llegaron al Motor. Ahora una sola llamada (buffer_manual_full) guarda todo.
+   La lista de unidades y el catálogo son JSON estáticos: abrir esta pestaña no llama al servidor. */
 let manualLogArr = [];
-let UE_CANONICAS = null;   // cache en memoria de la lista canónica del país
-
-// Carga la lista canónica de UE (todas las del país) desde el backend, para
-// que el supervisor SELECCIONE y nunca teclee una variante no-canónica. Si el
-// endpoint falla, cae a las UE que ya tienen docs (comportamiento anterior).
+let UE_CANONICAS = null;
+let M_NOVINCULAR = false;        // el analista dijo «no, es otra Forma 8» ante la sugerencia
 async function cargarUECanonicas(){
   if(UE_CANONICAS) return UE_CANONICAS;
-  try{
-    const r = await loadJsonp(`${WEBAPP_BASE}?file=ue_canonicas`, 30000);
-    if(r && r.ok && Array.isArray(r.ue) && r.ue.length){
-      UE_CANONICAS = r.ue;
-      return UE_CANONICAS;
-    }
-  }catch(e){ /* silencioso: usa fallback */ }
-  UE_CANONICAS = [...new Set(DOCS.map(d=>d.puntoInfo))].sort();
+  try{ const r=await fetch('ue_canonicas.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null);
+       if(r && Array.isArray(r.ue) && r.ue.length){ UE_CANONICAS=r.ue; return UE_CANONICAS; } }catch(e){}
+  UE_CANONICAS=[...new Set((ALL||[]).map(d=>d.puntoInfo).filter(Boolean))].sort();
   return UE_CANONICAS;
 }
-
 function poblarFormularioManual(){
   const selUE=document.getElementById('mUE');
-  // Poblar con la lista canónica del país (async). Mientras carga, no bloquea.
   cargarUECanonicas().then(function(ues){
-    if(selUE && ues && ues.length){
-      const actual = selUE.value;
+    if(selUE && ues && ues.length && selUE.options.length<=1){
       selUE.innerHTML='<option value="">— Seleccione —</option>'+ues.map(u=>`<option>${u}</option>`).join('');
-      if(actual) selUE.value = actual;
     }
   });
-  const grupos=(PANEL&&PANEL.grupos)?PANEL.grupos:[];
-  const selG=document.getElementById('mGrupo');
-  if(selG.options.length<=1 && grupos.length){
-    selG.innerHTML='<option value="">— Grupo —</option>'+grupos.map(g=>`<option>${g}</option>`).join('');
-  }
+  catCargar_();
+  if(!document.querySelector('#mRows .mf-l')) mAddRow();
 }
-document.getElementById('mNdoc').oninput=function(){
-  const v=this.value.trim();
-  const w=document.getElementById('mWarn');
-  if(!v){w.textContent='';return;}
-  const patron=/^\d{3,4}-20\d{2}-\d-\d+$/;
-  w.textContent=patron.test(v)?'':'Formato inusual (se esperaría NNNN-2026-T-NNN). Puede registrar igual si es correcto.';
-};
+/* Número: formato + ¿ya está en SALMI? (contra el panel que la página ya tiene: sin servidor) */
+function mClave(id){
+  const t=String(id||'').toUpperCase().split(/[^0-9A-Z]+/).filter(Boolean);
+  if(t.length<3) return ''; const y=(t[1].match(/^(20\d\d)/)||[])[1]; if(!y) return '';
+  const n=parseInt(t[t.length-1],10); return isNaN(n)?'':t[0]+'|'+y+'|'+n;
+}
+function mEsc(x){ return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function mRevisarNumero(){
+  const v=document.getElementById('mNdoc').value.trim().toUpperCase(), box=document.getElementById('mAviso');
+  M_NOVINCULAR=false;
+  if(!v){ box.innerHTML=''; return; }
+  const todos=ALL||[], ex=todos.find(d=>d.nDoc.toUpperCase()===v);
+  if(ex){
+    if(ex.estado==='BUFFER'){ box.innerHTML=`<div class="box info">La Forma 8 <b>${mEsc(ex.nDoc)}</b> ya está confirmada en ventanilla (${mEsc(ex.puntoInfo)}). No hace falta capturarla.</div>`; return; }
+    box.innerHTML=`<div class="box info">La Forma 8 <b>${mEsc(ex.nDoc)}</b> ya está en SALMI (${mEsc(ex.puntoInfo)}, ${mEsc(ex.fecha)}). Confírmela normal: así entra con sus renglones de SALMI.<br><button onclick="mIrAConfirmar('${mEsc(ex.nDoc)}')">Ir a confirmarla</button></div>`;
+    return;
+  }
+  const k=mClave(v), ue=document.getElementById('mUE').value;
+  const cand=k?todos.filter(d=>mClave(d.nDoc)===k && (!ue || d.puntoInfo===ue)):[];
+  if(cand.length===1){
+    const c=cand[0];
+    box.innerHTML=`<div class="box warn">En SALMI existe <b>${mEsc(c.nDoc)}</b> de ${mEsc(c.puntoInfo)} (${mEsc(c.fecha)}). ¿Es la misma Forma 8 con el número mal digitado?<br>`+
+      `<button onclick="mUsarNumero('${mEsc(c.nDoc)}')">Sí, usar ${mEsc(c.nDoc)}</button><button onclick="mEsOtra()">No, es otra Forma 8</button></div>`;
+    return;
+  }
+  const patron=/^[0-9A-Z]{3,5}-20\d{2}-\d{1,2}-\d+$/;
+  box.innerHTML=patron.test(v)?'':'<div class="box warn">Formato inusual (se espera como 8085-2026-1-305). Revíselo; puede registrar igual si es correcto.</div>';
+}
+function mUsarNumero(n){ document.getElementById('mNdoc').value=n; mRevisarNumero(); }
+function mEsOtra(){ M_NOVINCULAR=true; document.getElementById('mAviso').innerHTML='<div class="box info">Entendido: se registra como Forma 8 distinta y el sistema no la vinculará con esa de SALMI.</div>'; }
+function mIrAConfirmar(n){ switchTab('recepcion'); const q=document.getElementById('fBuscar'); if(q){ q.value=n; render(); } }
+/* Renglones */
+function mAddRow(){
+  const box=document.getElementById('mRows'), d=document.createElement('div'); d.className='mf-l';
+  d.innerHTML=`<input type="text" class="c-cod" placeholder="Código o busque…" autocomplete="off" list="dlRenCod"/>
+    <input type="text" class="c-sum" placeholder="Escriba el nombre para buscar" autocomplete="off" list="dlRenNom"/>
+    <input type="text" class="c-sol n" placeholder="0" inputmode="numeric"/>
+    <span class="g"></span>
+    <label><input type="checkbox" class="c-pap"/>Papelería</label>
+    <button class="x" title="Quitar renglón" aria-label="Quitar renglón">×</button>`;
+  box.appendChild(d);
+  const iC=d.querySelector('.c-cod'), iS=d.querySelector('.c-sum'), iQ=d.querySelector('.c-sol'), g=d.querySelector('.g'), pap=d.querySelector('.c-pap');
+  const pintar=()=>{
+    const c=iC.value.trim(), x=CAT_REN&&CAT_REN[c];
+    if(pap.checked){ g.className='g pap'; g.textContent='Papelería · solo registro'; iC.classList.remove('fuera'); return; }
+    g.className='g';
+    if(!c){ g.textContent=''; iC.classList.remove('fuera'); return; }
+    if(x){ g.textContent=x[1]||''; iC.classList.remove('fuera'); if(x[1]==='PAPELERIA'){ pap.checked=true; pintar(); } }
+    else { g.textContent='fuera de catálogo'; iC.classList.add('fuera'); }
+  };
+  iC.addEventListener('input',()=>{ const x=CAT_REN&&CAT_REN[iC.value.trim()]; if(x){ iS.value=x[0]; iQ.focus(); } pintar(); mResumen(); });
+  iS.addEventListener('input',()=>{ const c=CAT_POR_NOMBRE&&CAT_POR_NOMBRE[iS.value.trim().toUpperCase()]; if(c){ iC.value=c; pintar(); iQ.focus(); } mResumen(); });
+  iQ.addEventListener('input',mResumen);
+  pap.addEventListener('change',()=>{ pintar(); mResumen(); });
+  iQ.addEventListener('keydown',e=>{ if(e.key!=='Enter') return; e.preventDefault(); mAddRow(); });
+  d.querySelector('.x').onclick=()=>{ d.remove(); if(!document.querySelector('#mRows .mf-l')) mAddRow(); mResumen(); };
+  catCargar_(); iC.focus(); mResumen();
+}
+function mRenglones(){
+  return [...document.querySelectorAll('#mRows .mf-l')].map(d=>({
+    cod:d.querySelector('.c-cod').value.trim(), sum:d.querySelector('.c-sum').value.trim(),
+    sol:(d.querySelector('.c-sol').value||'').replace(/[^\d.]/g,''), pap:d.querySelector('.c-pap').checked?1:0 }));
+}
+function mResumen(){
+  const r=mRenglones().filter(x=>(x.cod||(x.pap&&x.sum)) && Number(x.sol)>0), pap=r.filter(x=>x.pap).length;
+  document.getElementById('mResumen').textContent = r.length ? `${r.length} ${r.length===1?'renglón':'renglones'} · ${r.length-pap} van al Motor${pap?' · '+pap+' de papelería (solo registro)':''}` : 'Enter en la cantidad = renglón nuevo';
+}
 function pintarManualLog(){
   const cont=document.getElementById('manualLog');
   if(!manualLogArr.length){cont.innerHTML='<div class="entry-log-empty">Aún no has registrado F8 en esta sesión.</div>';return;}
   cont.innerHTML=manualLogArr.map(r=>`<div class="log-row">
-    <span class="ndoc">${r.ndoc} <span class="ok">✔</span></span>
-    <span>${r.tipo}</span><span style="font-size:11px">${r.fecha||'—'}</span>
-    <span style="font-size:11px">${r.ue}</span><span>${r.grupo}</span>
-    <span class="n">${(r.sol||0).toLocaleString()}</span>
+    <span class="ndoc">${mEsc(r.ndoc)} <span class="ok">✔</span></span>
+    <span>${mEsc(r.tipo)}</span><span style="font-size:11px">${mEsc(r.fecha||'—')}</span>
+    <span style="font-size:11px">${mEsc(r.ue)}</span><span>${r.renglones} renglones</span>
+    <span class="n">${r.pap?r.pap+' papelería':''}</span>
   </div>`).join('');
 }
 async function registrarManual(){
-  const ndoc=document.getElementById('mNdoc').value.trim();
-  const tipo=document.getElementById('mTipo').value;
-  const fecha=document.getElementById('mFecha').value;
-  const ue=document.getElementById('mUE').value;
-  const grupo=document.getElementById('mGrupo').value;
-  const sol=document.getElementById('mSol').value.replace(/[^0-9.]/g,'')||'0';
+  const ndoc=document.getElementById('mNdoc').value.trim().toUpperCase();
+  const tipo=document.getElementById('mTipo').value, fecha=document.getElementById('mFecha').value, ue=document.getElementById('mUE').value;
   if(!ndoc){toast('Indique el Nº Doc.',true);document.getElementById('mNdoc').focus();return;}
+  if(!fecha){toast('Indique la fecha de la Forma 8 (la del documento).',true);document.getElementById('mFecha').focus();return;}
   if(!ue){toast('Seleccione la Unidad Ejecutora.',true);return;}
-  if(!grupo){toast('Seleccione el grupo.',true);return;}
-  let quien='VENTANILLA';
-  const btn=document.getElementById('btnManualSave');
-  btn.disabled=true; btn.textContent='…';
-  const url=`${WEBAPP_BASE}?file=buffer_manual&ndoc=${encodeURIComponent(ndoc)}&tipo=${encodeURIComponent(tipo)}`
-    +`&fecha=${encodeURIComponent(fecha)}&ue=${encodeURIComponent(ue)}&grupos=${encodeURIComponent(grupo)}`
-    +`&solicitado=${encodeURIComponent(sol)}&quien=${encodeURIComponent(quien)}${document.getElementById('mInm').checked?'&inmediato=1':''}`;
+  const todos=mRenglones(), malos=todos.filter(x=>(x.cod||x.sum||x.sol) && !((x.cod||(x.pap&&x.sum)) && Number(x.sol)>0));
+  const rgl=todos.filter(x=>(x.cod||(x.pap&&x.sum)) && Number(x.sol)>0);
+  if(malos.length){ toast('Hay renglones incompletos: cada uno necesita código (o descripción, si es papelería) y cantidad.',true); return; }
+  if(!rgl.length){ toast('Capture al menos un renglón con su cantidad.',true); return; }
+  const btn=document.getElementById('btnManualSave'); btn.disabled=true; btn.textContent='Guardando…';
+  const url=`${WEBAPP_BASE}?file=buffer_manual_full&ndoc=${encodeURIComponent(ndoc)}&tipo=${encodeURIComponent(tipo)}`
+    +`&fecha=${encodeURIComponent(fecha)}&ue=${encodeURIComponent(ue)}&quien=VENTANILLA`
+    +`&renglones=${encodeURIComponent(JSON.stringify(rgl))}`
+    +(document.getElementById('mInm').checked?'&inmediato=1':'')+(M_NOVINCULAR?'&novincular=1':'');
   try{
-    const res=await loadJsonp(url, 30000);
+    const res=await loadJsonp(url, 60000);
     if(res&&res.ok){
-      manualLogArr.unshift({ndoc:ndoc,tipo:tipo,fecha:fecha,ue:ue,grupo:grupo,sol:parseFloat(sol)||0});
+      manualLogArr.unshift({ndoc:res.ndoc,tipo:tipo,fecha:fecha,ue:ue,renglones:res.renglones,pap:res.papeleria||0});
       pintarManualLog();
-      // limpiar solo Nº Doc, grupo y solicitado; conservar UE/tipo/fecha para la siguiente de la misma tanda
-      document.getElementById('mNdoc').value='';
-      document.getElementById('mGrupo').value='';
-      document.getElementById('mSol').value='';
-      document.getElementById('mWarn').textContent='';
-      if(document.getElementById('mInm').checked){ toast('✔ '+ndoc+' registrada como despacho inmediato: el Motor la verá en 1 a 2 minutos.'); document.getElementById('mInm').checked=false; }
-      document.getElementById('mNdoc').focus();
-    }else{
-      toast('No se registró: '+((res&&res.msg)||'error'),true);
-    }
-  }catch(err){
-    toast('Conexión lenta: reintente. ('+err.message+')',true);
-  }finally{btn.disabled=false;btn.textContent='✔ Registrar';}
+      toast('✔ '+res.ndoc+' registrada con '+res.renglones+' renglones'+(document.getElementById('mInm').checked?' · despacho inmediato: el Motor la ve en 1 a 2 minutos':'')+'.');
+      document.getElementById('mNdoc').value=''; document.getElementById('mAviso').innerHTML=''; document.getElementById('mInm').checked=false; M_NOVINCULAR=false;
+      document.getElementById('mRows').innerHTML=''; mAddRow(); document.getElementById('mNdoc').focus();
+      DIA_CARGADO=false;
+    }else toast('No se registró: '+((res&&res.msg)||'error'),true);
+  }catch(err){ toast('Conexión lenta: reintente. ('+err.message+')',true); }
+  finally{ btn.disabled=false; btn.textContent='✔ Registrar Forma 8 con sus renglones'; }
 }
 document.getElementById('btnManualSave').onclick=registrarManual;
-document.getElementById('mNdoc').addEventListener('keydown',function(e){ if(e.key==='Enter') registrarManual(); });
-document.getElementById('mSol').addEventListener('keydown',function(e){ if(e.key==='Enter') registrarManual(); });
+document.getElementById('mAdd').onclick=mAddRow;
+document.getElementById('mNdoc').addEventListener('input',mRevisarNumero);
+document.getElementById('mUE').addEventListener('change',mRevisarNumero);
+document.getElementById('mNdoc').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); const c=document.querySelector('#mRows .c-cod'); if(c) c.focus(); } });
 
 /* ==========================================================================
    RECEPCIÓN DEL DÍA
@@ -935,20 +1004,12 @@ async function dCargar(lote){
         return;
       }
     }
-    throw new Error('sin-json');
-  }catch(_e){
-    // Sin JSON (hoy recién iniciado o día sin publicar): respaldo en vivo por
-    // buffer_detalle. Trae los datos reales del día. Los días con JSON no llegan
-    // aquí (cargan instantáneo arriba).
-    try{
-      const url=`${WEBAPP_BASE}?file=buffer_detalle&lote=${encodeURIComponent(dia)}`;
-      const r=await loadJsonp(url,90000);
-      if(!r||!r.ok){ document.getElementById('dLista').innerHTML='<div class="dia-vacio">No se pudo cargar el detalle del día.</div>'; return; }
-      DIA_DATA=r; DIA_CARGADO=true;
-      dPoblarLotes(r); dPoblarUE(r); dPintarCierre(r.resumen); dRender();
-    }catch(err){
-      document.getElementById('dLista').innerHTML='<div class="dia-vacio">No se pudo cargar: '+err.message+'</div>';
-    }
+    // 01-ene-2027 · Sin JSON = día sin recepciones publicadas. Ya no se cae al servidor (costaba 3 s por apertura).
+    DIA_DATA={ok:true, lote:dia, lotes:[], renglones:[], resumen:{docs:0,renglones:0}}; DIA_CARGADO=true;
+    dPoblarLotes(DIA_DATA); dPoblarUE(DIA_DATA); dPintarCierre(DIA_DATA.resumen); dRender();
+    dEstado('info','Aún no hay recepciones publicadas para el '+dia+'. Se publican a los pocos minutos de confirmar en ventanilla.');
+  }catch(err){
+    document.getElementById('dLista').innerHTML='<div class="dia-vacio">No se pudo cargar: '+err.message+'</div>';
   }
 }
 
@@ -1037,7 +1098,7 @@ function dRender(){
           <div class="caprows"></div>
           <div class="cap-row">
             <button class="cap-add" onclick="dAddRow('${f8}')">+ Renglón</button>
-            ${manual?'<span></span>':`<button class="cap-recheck" onclick="dReintentar()">↻ Recargar SALMI</button>`}
+            ${manual?'<span></span>':`<button class="cap-recheck" onclick="dReintentar()">↻ Buscar en el último SALMI cargado</button>`}
             <span></span>
             <button class="cap-save" onclick="dGuardar('${f8}')">✔ Guardar detalle</button>
           </div>
@@ -1067,8 +1128,35 @@ function dRender(){
       <td class="n">${(x.saldo===''||x.saldo===null||x.saldo===undefined)?'<span class="sin">s/d</span>':Number(x.saldo).toLocaleString('es-PA')}</td>
       <td>${x.importancia||'<span class="sin">sin clasificar</span>'}</td>
       <td><span class="badge">${x.prioridad||''}</span></td>
-      <td>${x.origen==='MANUAL'?'<span class="origen-tag">MANUAL</span>':''}</td>
+      <td>${dOrigenTag(x)}</td>
     </tr>`).join('')}</tbody></table>`;
+}
+
+/* 01-ene-2027 · Origen de cada renglón: manual, conciliado con SALMI (con su diferencia), solo ventanilla, papelería.
+   «Deshacer» revierte un vínculo hecho por número corregido (una vez por F8). */
+const D_UNDO_VISTO=new Set();
+function dOrigenTag(x){
+  const est=String(x.estado||''), pap=String(x.grupo||'').toUpperCase()==='PAPELERIA';
+  let h='';
+  if(x.origen==='MANUAL'){
+    if(/^CONCILIADA/.test(est)){
+      h='<span class="conc-tag">MANUAL → SALMI</span>';
+      const dif=est.match(/MANUAL ([\d.]+) → SALMI ([\d.]+)/); if(dif) h+=`<span class="conc-dif">manual ${dif[1]} → SALMI ${dif[2]}</span>`;
+    } else if(/^SOLO VENTANILLA/.test(est)) h='<span class="origen-tag">SOLO VENTANILLA</span>';
+    else h='<span class="origen-tag">MANUAL</span>';
+    const des=est.match(/DESDE (\S+)/);
+    if(des && !D_UNDO_VISTO.has(x.f8)){ D_UNDO_VISTO.add(x.f8); h+=`<span class="conc-dif">antes ${mEsc(des[1])}</span><button class="conc-undo" onclick="dDesvincular('${mEsc(x.f8)}','${mEsc(des[1])}')">Deshacer</button>`; }
+  }
+  if(pap) h+='<span class="pap-tag">PAPELERÍA · solo registro</span>';
+  return h;
+}
+async function dDesvincular(f8, original){
+  if(!confirm('¿Deshacer el vínculo? La Forma 8 vuelve a quedar como '+original+' (manual) y deja de tomarse como '+f8+' de SALMI.')) return;
+  try{
+    const r=await loadJsonp(`${WEBAPP_BASE}?file=bfd_desvincular&f8=${encodeURIComponent(f8)}`,60000);
+    if(r&&r.ok){ toast('Vínculo deshecho: '+original+' queda como Forma 8 manual.'); D_UNDO_VISTO.clear(); dCargar(document.getElementById('dLote').value); }
+    else toast('No se pudo deshacer: '+((r&&r.msg)||'error'),true);
+  }catch(e){ toast('Conexión lenta: reintente.',true); }
 }
 
 /* --- Reintento forzado: el analista acabó de pegar el volcado y no quiere
@@ -1096,7 +1184,9 @@ async function dReintentar(){
     if(r&&r.ok){
       if(r.renglones){ DIA_DATA=r; dPoblarLotes(r); dPoblarUE(r); dPintarCierre(r.resumen); dRender(); }
       if(r.ocupado) dEstado('err','El Motor estaba ocupado con otra tarea y no pudo revisar SALMI ('+seg+' s). Vuelva a intentarlo en un minuto.');
-      else dEstado('ok', (r.resueltas ? r.resueltas+' F8 resueltas desde SALMI' : 'Sin cambios: no aparecieron en SALMI')+' · '+seg+' s.');
+      else dEstado(r.resueltas?'ok':'info', r.resueltas ? (r.resueltas+' F8 resueltas con el último SALMI cargado · '+seg+' s.')
+        : ('Sin cambios: esas Formas 8 no están en el último Periodo de Solicitudes cargado. Si la unidad la creó después, súbalo actualizado en '+
+           '<a href="https://torrecontrolcss.org/SIGUELO_DINALOG/cargar_reportes.html" target="_blank">cargar_reportes</a> y vuelva a buscar · '+seg+' s.'));
     }else{
       dEstado('err','No se pudo consultar SALMI ('+seg+' s): '+((r&&r.msg)||'error del servidor')+'.');
     }
@@ -1108,7 +1198,7 @@ async function dReintentar(){
   }finally{
     clearInterval(iv);
     btns.forEach(b=>{b.disabled=false;});
-    if(r0) r0.textContent='↻ Recargar SALMI';
+    if(r0) r0.textContent='↻ Buscar en el último SALMI cargado';
   }
 }
 
