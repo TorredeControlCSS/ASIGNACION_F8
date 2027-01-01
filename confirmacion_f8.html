@@ -184,7 +184,8 @@
   .mf-l .x{border:none;background:none;color:var(--sub);cursor:pointer;font-size:15px;}
   .mf-foot{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;}
   .mf-foot .res{font-size:12px;color:var(--sub);}
-  .mf-foot #btnManualSave{margin-left:auto;padding:9px 16px;background:var(--verde);color:#fff;border:none;font-weight:700;cursor:pointer;font-size:13px;}
+  .mf-foot #mInmWrap{margin:0 0 0 auto;}
+  .mf-foot #btnManualSave{padding:9px 16px;background:var(--verde);color:#fff;border:none;font-weight:700;cursor:pointer;font-size:13px;}
   .mf-add{padding:6px 12px;background:#dfe4ea;color:var(--azul2);border:none;font-weight:700;font-size:12px;cursor:pointer;}
   .conc-tag{font-size:8px;font-weight:700;padding:1px 5px;background:#e1f5ee;color:#085041;margin-left:6px;vertical-align:middle;}
   .pap-tag{font-size:8px;font-weight:700;padding:1px 5px;background:#eef0f3;color:#4a5563;margin-left:6px;vertical-align:middle;}
@@ -307,6 +308,71 @@
   .vid-h{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--deg1),var(--deg2));color:#fff;padding:10px 14px;font-weight:700;font-size:14px}
   .vid-x{background:transparent;border:none;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:0 6px}
   .vid-box video{display:block;width:100%;max-height:75vh;background:#000}
+
+  /* =====================================================================
+     01-ene-2027 · MISMA LINEA DE DISENO QUE EL MOTOR (motor.html, capa visual «m»)
+     Fondo #f4f6f9, encabezado solido #0b1f3a, tarjetas blancas con borde #e1e6ee y radio 12,
+     pestanas en pastilla, botones con radio 8, tablas con cabecera clara. Sin lineas laterales de color:
+     los KPI siguen en pastel solido. Solo estilo: no cambia nada de la logica.
+     ===================================================================== */
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6f9;color:#1d2733;}
+  body button,body input,body select{font-family:inherit;}
+  .num,.doc-row .ndoc,.dtab td.f8,.dtab td.cod,.dtab td.n,.kpi .val,.mf-row1 #mNdoc,.cap-row input.n,.mf-l input.n,.doc-row .rgl,.doc-row .cant{font-family:ui-monospace,Consolas,monospace;}
+  .topbar{background:#0b1f3a;padding:10px 18px;box-shadow:0 1px 6px rgba(0,0,0,.18);}
+  .topbar img{width:36px;height:36px;}
+  .topbar h1{font-size:16px;letter-spacing:.2px;}
+  .topbar .sub{font-size:12px;color:#c3d0e2;opacity:1;}
+  .topbar button,.topbar a.btn,.topbar .vid-btn{border:1px solid rgba(255,255,255,.35)!important;background:transparent!important;color:#fff!important;border-radius:8px!important;font-weight:600;font-size:12.5px;padding:8px 12px;}
+  .wrap{max-width:1320px;padding:12px 14px 40px;}
+  /* pestanas en pastilla, como el Motor */
+  .tabs{display:flex;gap:6px;border-bottom:1px solid #e1e6ee;padding-bottom:10px;margin-bottom:12px;}
+  .tab{border:1px solid #d3dbe6!important;border-radius:999px!important;padding:6px 14px!important;font-size:12.5px!important;background:#fff!important;color:#1d2733!important;font-weight:500;cursor:pointer;margin:0!important;}
+  .tab.active{background:#0b1f3a!important;border-color:#0b1f3a!important;color:#fff!important;font-weight:600;}
+  /* tarjetas */
+  .toolbar,.flow,.dia-nav,.empty,.dia-vacio,.entry-log,.ue-group,.dtab,#paneManual .mf-card{background:#fff;border:1px solid #e1e6ee!important;border-radius:12px;box-shadow:none;}
+  .dtab{border-collapse:separate;border-spacing:0;}
+  .dtab th:first-child{border-top-left-radius:12px;} .dtab th:last-child{border-top-right-radius:12px;}
+  .ue-group{overflow:hidden;}
+  .ue-head{background:#f6f8fb;color:#0b1f3a;}
+  .ue-group.open .ue-head{background:#eef3f9;}
+  /* KPI: pastel solido (sin lineas laterales), tipografia del Motor */
+  .kpi{border-radius:10px;padding:6px 12px 7px;}
+  .kpi .lbl{font-size:10.5px;color:#5a6878;font-weight:600;letter-spacing:.3px;}
+  .kpi .val{font-size:19px;font-variant-numeric:tabular-nums;}
+  /* campos */
+  .toolbar select,.toolbar input[type=text],.dia-nav select,.dia-filtros select,.mf-row1 input,.mf-row1 select,.mf-l input,.cap-row input{border:1px solid #cdd6e2!important;border-radius:8px!important;padding:7px 9px!important;font-size:13px!important;background:#fff;color:#1d2733;}
+  .toolbar label,.mf-head,.mf-lh{color:#5a6878;font-weight:600;}
+  .mf-head,.mf-lh{font-size:11px;text-transform:none;letter-spacing:0;}
+  /* botones: primario azul noche, secundario con borde, confirmar en verde */
+  .toolbar .btn,.btn-ref,.dia-nav button{background:#0b1f3a!important;border:1px solid #0b1f3a!important;color:#fff!important;border-radius:8px!important;font-weight:600!important;font-size:12.5px!important;padding:8px 12px!important;font-family:inherit!important;}
+  .toolbar .btn:hover,.btn-ref:hover,.dia-nav button:hover{background:#163a6b!important;}
+  .toolbar .btn.sec,.btn-clr,.mf-add,.cap-add,.cap-recheck{background:#fff!important;border:1px solid #c9d3e0!important;color:#1d2733!important;border-radius:8px!important;font-weight:600!important;font-size:12.5px!important;padding:7px 12px!important;}
+  .toolbar .btn.sec:hover,.btn-clr:hover,.mf-add:hover,.cap-add:hover,.cap-recheck:hover{border-color:#0b1f3a!important;}
+  .actionbar .btn-conf,.mf-foot #btnManualSave,.cap-save{background:#1b8a4b!important;border-radius:8px!important;font-weight:600!important;}
+  .actionbar .btn-conf:hover,.mf-foot #btnManualSave:hover,.cap-save:hover{background:#156e3c!important;}
+  .actionbar{border-top:1px solid #e1e6ee;box-shadow:0 -2px 10px rgba(11,31,58,.08);}
+  .actionbar .info b{color:#0b1f3a;}
+  /* pastillas de filtro */
+  .chip{border:1px solid #d3dbe6;border-radius:999px;font-weight:600;font-size:12px;padding:5px 12px;letter-spacing:0;}
+  .chip.on{border-width:1px;outline:2px solid #0b1f3a;outline-offset:0;}
+  /* tablas como las del Motor */
+  .dtab th{background:#f6f8fb;color:#3d4a5a;font-weight:600;font-size:10.5px;text-transform:none;letter-spacing:0;border-bottom:1px solid #edf0f5;}
+  .dtab td{border-bottom:1px solid #edf0f5;}
+  .dtab tr.p-CRITICO{background:#fdeeee;color:#8a1c1c;} .dtab tr.p-ALTO{background:#fff8e6;color:#6b4a00;} .dtab tr.p-MEDIO{background:#eef4fb;color:#1e4f9a;}
+  .dtab .badge{border-radius:999px;padding:1px 7px;}
+  .doc-headrow{background:#f6f8fb;color:#3d4a5a;font-weight:600;text-transform:none;letter-spacing:0;font-size:10.5px;}
+  .doc-row{border-top:1px solid #edf0f5;}
+  .doc-row:hover{background:#f7faff;} .doc-row.sel{background:#eaf2fd;}
+  .doc-row .ndoc,.dtab td.f8,.dia-nav .cierre b{color:#0b1f3a;}
+  /* etiquetas: radio 4 como las del Motor */
+  .origen-tag,.sis-tag,.conc-tag,.pap-tag,.gchip,.doc-row .tag,.tag-est{border-radius:4px;font-size:10px;padding:1px 6px;}
+  .cap-box{border-radius:12px;background:#fff8e6;} .cap-duda{background:#eef4fb;}
+  .modo-bar{border-radius:10px;}
+  .manual-hint{color:#5a6878;font-size:12.5px;}
+  .entry-log-head{color:#5a6878;font-weight:600;font-size:11px;text-transform:none;letter-spacing:0;}
+  .log-row{border-top:1px solid #edf0f5;}
+  .dia-nav select{color:#0b1f3a;}
+  .toast{border-radius:10px!important;}
 </style>
 </head>
 <body>
@@ -416,7 +482,7 @@
     <div class="mf-foot">
       <button class="mf-add" id="mAdd">+ Renglón</button>
       <span class="res" id="mResumen"></span>
-      <label class="inm-sw entry-inm" title="Márquelo solo cuando la persona de la unidad espera en ventanilla para llevarse lo asignado."><input type="checkbox" id="mInm"><span class="sw" aria-hidden="true"></span><span><b>⚡ Despacho inmediato</b>La persona de la unidad espera en ventanilla</span></label>
+      <label id="mInmWrap" class="inm-sw entry-inm" title="Márquelo solo cuando la persona de la unidad espera en ventanilla para llevarse lo asignado."><input type="checkbox" id="mInm"><span class="sw" aria-hidden="true"></span><span><b>⚡ Despacho inmediato</b>La persona de la unidad espera en ventanilla</span></label>
       <button id="btnManualSave">✔ Registrar Forma 8 con sus renglones</button>
     </div>
     <div class="entry-log-head" style="margin-top:18px">Registradas en esta sesión</div>
