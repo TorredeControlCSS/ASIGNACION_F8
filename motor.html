@@ -333,7 +333,7 @@ body.m tbody tr:hover td{background:#f7faff}
 .m-rev-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.m-rev-h b{font-size:14px}
 .m-rev-est{font-size:12.5px;border-radius:999px;padding:2px 10px;background:#fff4d6;color:#7a5200;font-weight:600}.m-rev-est.ok{background:#e7f6ec;color:#1f6f43}
 .m-rev-h .m-rev-acc{margin-left:auto;display:flex;gap:6px}
-.m-rev-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin-top:8px}
+.m-rev-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:6px;margin-top:8px}
 .m-rev-c{border:1px solid transparent;background:#f4f6f9;border-radius:9px;padding:5px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}
 /* 01-dic-2026 · tarjetas en pastel sólido (sin franja lateral de color) */
 .m-rev-c.bad{background:#fdeceb}.m-rev-c.warn{background:#fff4d6}.m-rev-c.info{background:#e8f0fb}.m-rev-c.vio{background:#f1ebfb}
@@ -659,7 +659,27 @@ tr.m-lt-g-inm td{background:#fff1e6!important}
 .pre-b{background:#5b2d99!important;color:#fff!important}
 .pre-usar{border-color:#c8b3ea!important;color:#5b2d99!important}
 [data-theme="dark"] .pre-card,[data-theme="dark"] .pre-r{background:#0f172a;border-color:#24324d;color:#e2e8f0}
-  </style>
+  
+/* 02-ene-2027 · Alerta de escaso (nota 57 del analista): una sola unidad se lleva casi todo un renglón */
+.m-esc{background:#fff;border:1px solid #e1e6ee;border-radius:12px;padding:10px 14px;margin:10px 0}
+.m-esc-h{display:flex;align-items:center;gap:10px;justify-content:space-between}.m-esc-h b{color:#9b1c1c;font-size:14px}
+.m-esc-it{border-top:1px solid #edf0f5;padding:10px 0 4px}.m-esc-it:first-of-type{border-top:none}
+.m-esc-t{font-size:13.5px;line-height:1.5}.m-esc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.m-esc-q{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin:2px 0 6px}
+.m-esc-k{border-radius:10px;padding:7px 11px;background:#f4f6f9}.m-esc-k .l{font-size:10.5px;font-weight:600;letter-spacing:.3px;color:#5a6878;text-transform:uppercase}
+.m-esc-k .v{font-size:18px;font-weight:700;color:#0b1f3a;font-variant-numeric:tabular-nums}.m-esc-k .s{font-size:11.5px;color:#5a6878}
+.m-esc-k.bad{background:#fdeeee}.m-esc-k.warn{background:#fff8e6}.m-esc-k.info{background:#eef4fb}.m-esc-k.ok{background:#e7f6ec}
+.m-esc-k.lec{color:#fff}.m-esc-k.lec .l,.m-esc-k.lec .s{color:rgba(255,255,255,.85)}.m-esc-k.lec .v{color:#fff;font-size:16px}
+.m-esc-k.lec.bad{background:#9b1c1c}.m-esc-k.lec.warn{background:#a8650a}.m-esc-k.lec.ok{background:#1b8a4b}.m-esc-k.lec.info{background:#5a6878}
+.m-esc-tb{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0}.m-esc-tb th{background:#f6f8fb;color:#3d4a5a;font-weight:600;font-size:11px;text-align:left;padding:5px 8px}
+.m-esc-tb td{border-top:1px solid #edf0f5;padding:5px 8px}.m-esc-tb .r{text-align:right;font-variant-numeric:tabular-nums}
+.m-esc-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}.m-esc-a input{border:1px solid #cdd6e2;border-radius:8px;padding:6px 9px;font:inherit;font-size:12.5px;min-width:260px}
+.m-esc-nota{font-size:11.5px;color:#5a6878;margin:4px 0}.m-esc-ok{font-size:12.5px;color:#1b6b3a;font-weight:600}
+.m-esc-it details summary{cursor:pointer;font-size:13px;color:#0b1f3a}
+[data-theme="dark"] .m-esc{background:#111a2e;border-color:#24324d}[data-theme="dark"] .m-esc-k{background:#17223a}[data-theme="dark"] .m-esc-k .v{color:#e2e8f0}
+[data-theme="dark"] .m-esc-k.bad{background:#3a1717}[data-theme="dark"] .m-esc-k.warn{background:#3a2c0b}[data-theme="dark"] .m-esc-k.info{background:#14264a}[data-theme="dark"] .m-esc-k.ok{background:#10261b}
+[data-theme="dark"] .m-esc-tb th{background:#17223a;color:#cbd5e1}[data-theme="dark"] .m-esc-tb td{border-color:#24324d}
+</style>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
 </head>
@@ -747,6 +767,7 @@ tr.m-lt-g-inm td{background:#fff1e6!important}
 
     <!-- 20-nov-2026 · Revisión antes de imprimir (nota 32 del analista) -->
     <section class="m-rev" id="mRev"></section>
+    <section class="m-esc" id="mEsc" hidden></section>
 
     <!-- PESTAÑAS -->
     <section class="m-card m-datos">
@@ -3909,6 +3930,8 @@ document.addEventListener('keydown', e => {
         s: L => uds(L) + ' sin saldo del renglón' },
       { id: 'sin', c: 'bad', t: 'Sin stock ni tránsito', p: r => coverage(r) === 'SIN',
         s: L => { const v = L.filter(r => /VENC/.test(ST(r))).length; return fmt(new Set(L.map(r => String(r.Codigo))).size) + ' renglones' + (v ? ' · ' + fmt(v) + ' por vencimiento' : ''); } },
+      { id: 'esc', c: 'bad', t: 'Escaso: una unidad se lleva casi todo', p: r => !!(window.__escSet && window.__escSet.has(String(r.Codigo).trim())),
+        s: L => { const n = new Set(L.map(r => String(r.Codigo))).size; return fmt(n) + (n === 1 ? ' renglón' : ' renglones') + ' · ver la alerta abajo'; } },
       { id: 'cuota', c: 'vio', t: 'Frenadas por la cuota', p: r => !!r.Acaparamiento || /CUOTA/.test(ST(r)),
         s: L => { const b = L.filter(r => /BLOQUEA/.test(ST(r))).length; return [L.length - b ? fmt(L.length - b) + ' al tope' : '', b ? fmt(b) + ' bloqueadas' : ''].filter(Boolean).join(' · '); } },
       { id: 'parc', c: 'warn', t: 'Parciales', p: r => coverage(r) === 'PARCIAL', s: L => 'Reciben menos de lo pedido' },
@@ -3921,20 +3944,22 @@ document.addEventListener('keydown', e => {
       { id: 'min', c: '', t: 'Pedido menor al mínimo', p: r => /MINIMO/.test(ST(r)), s: L => 'Piden menos de un empaque' },
       { id: 'pack', c: '', t: 'Sin empaque en el maestro', p: r => !!r.Pack_Missing, s: L => 'Se trabajó con empaque 1' }
     ];
-    const POR_DEFECTO = ['vit', 'cero', 'sin', 'cuota', 'trans', 'frio', 'ctrl', 'aj'];
+    const POR_DEFECTO = ['vit', 'cero', 'sin', 'cuota', 'esc', 'trans', 'frio', 'ctrl', 'aj'];
     const RV = { pers: false, cache: null };
     const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
     const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
     const elegidas = new Set(leer('motor_rev_cartas', POR_DEFECTO));
+    if (!leer('motor_rev_esc_v1', false)) { elegidas.add('esc'); guardar('motor_rev_cartas', [...elegidas]); guardar('motor_rev_esc_v1', true); }   // 02-ene-2027 · tarjeta nueva visible para todos
     let plegado = !!leer('motor_rev_plegado', false);
     const corteK = () => ((document.getElementById('cutDate') || {}).textContent || '').trim() + '|' + (DATA ? DATA.length : 0);
     const revisadas = () => { const o = leer('motor_rev_ok', {}); return new Set(o[corteK()] || []); };
     const marcar = (id, on) => { const k = corteK(), set = revisadas(); on ? set.add(id) : set.delete(id); guardar('motor_rev_ok', { [k]: [...set] }); };
     function contar() {
       const na = DATA.reduce((a, r) => a + (r.Ajuste ? 1 : 0), 0);
-      if (RV.cache && RV.cache.k === DATA && RV.cache.n === DATA.length && RV.cache.a === na) return RV.cache.v;
+      const ev = window.__escVer || 0;
+      if (RV.cache && RV.cache.k === DATA && RV.cache.n === DATA.length && RV.cache.a === na && RV.cache.e === ev) return RV.cache.v;
       const v = {}; CARTAS.forEach(c => { v[c.id] = DATA.filter(c.p); });
-      RV.cache = { k: DATA, n: DATA.length, a: na, v }; return v;
+      RV.cache = { k: DATA, n: DATA.length, a: na, e: ev, v }; return v;
     }
     function faltan() {   // nombres de las tarjetas elegidas, con casos, aún sin marcar
       if (!DATA || !DATA.length) return [];
@@ -3958,6 +3983,7 @@ document.addEventListener('keydown', e => {
               : (n ? `<button type="button" data-rvv="${c.id}">${act === c.id ? 'Quitar filtro' : 'Ver líneas'}</button><label><input type="checkbox" data-rvok="${c.id}"${h ? ' checked' : ''}> Revisado</label>` : '')}</span></div>`; }).join('') + '</div>' +
           (RV.pers ? '<p class="m-rev-nota">Marque las tarjetas que quiere ver en cada corte. La selección queda guardada en este equipo.</p>' : ''));
       pintarEntrega();
+      try { window.__escRefresh && window.__escRefresh(); } catch (e) { console.warn('escaso:', e); }
     }
     function pintarEntrega() {
       const el = document.getElementById('mEntRev'); if (!el) return;
@@ -5348,6 +5374,154 @@ document.addEventListener('keydown', e => {
         ${L.map(x => `<tr><td class="m-mono">${E(x.c)}</td><td class="m-sum">${E(x.nom)}</td><td class="right">${x.n}</td><td class="right">${F(x.ped)}</td><td class="right">${F(x.T)}</td><td class="right m-b">${F(x.pct)} %</td><td><button type="button" class="m-lnk" data-aj-esc="${E(x.c)}">Repartir</button></td></tr>`).join('') || '<tr><td colspan="7" class="m-vacio">No hay renglones escasos repartidos entre varias unidades en este corte.</td></tr>'}
         </tbody></table></div>`;
     }
+    // ---------- 02-ene-2027 · Alerta de escaso (nota 57 del analista) ----------
+    // Una sola unidad se lleva la mitad o más de lo que hay en el CEDIS (lo asignado + lo libre en lotes) y lo que
+    // queda no cubre el consumo del mes de las demás unidades que abastece CEDIS Panamá y que no están en el corte.
+    // Se calcula sobre la decisión del Motor. Datos estáticos: cuotas.json (consumo y ejecución del mes por unidad),
+    // transitos.json (CEDIS de cada unidad) y, de SIGUELO, transitos_panel.json y panel_confirmacion.json (tránsito y
+    // cita). No llama al servidor. Las acciones solo proponen ajustes pendientes con motivo «Distribución de escasos».
+    const EX = { k: '', lista: [], cu: null, ced: null, prom: null, sig: null, sigProm: null };
+    const nU = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+    const motorDe = r => r.__ajMotor !== undefined ? N(r.__ajMotor) : N(r.Asignado);
+    const okLeer = () => { try { return JSON.parse(localStorage.getItem('motor_esc_ok') || '{}'); } catch (e) { return {}; } };
+    const okGuardar = o => { try { localStorage.setItem('motor_esc_ok', JSON.stringify(o)); } catch (e) {} };
+    function escDatos() {
+      if (EX.prom) return EX.prom;
+      const j = n => fetch(n + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      EX.prom = Promise.all([j('cuotas.json'), j('transitos.json')]).then(([c, t]) => {
+        EX.cu = new Map(); ((c && c.filas) || []).forEach(f => { const k = String(f.Codigo).trim(); if (!EX.cu.has(k)) EX.cu.set(k, []); EX.cu.get(k).push(f); });
+        EX.cuFecha = c && c.generado; EX.ced = new Map(); ((t && t.unidades) || []).forEach(u => EX.ced.set(nU(u[0]), { cat: u[1], cedis: u[2] }));
+      });
+      return EX.prom;
+    }
+    function escSiguelo() {
+      if (EX.sigProm) return EX.sigProm;
+      const j = n => fetch('/SIGUELO/' + n + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      EX.sigProm = Promise.all([j('transitos_panel.json'), j('panel_confirmacion.json')]).then(([t, p]) => {
+        EX.sig = { tr: new Map(), ci: new Map(), trF: t && t.generado, ciF: p && p._meta && p._meta.generado, fallo: !t && !p };
+        ((t && t.transitos) || []).forEach(f => { if (String(f.cedi || '').toUpperCase() !== 'PANAMA' || !(Number(f.saldo) > 0)) return; const k = String(f.cod_abasto).trim(); if (!EX.sig.tr.has(k)) EX.sig.tr.set(k, []); EX.sig.tr.get(k).push(f); });
+        if (p && p.cols && p.activas) { const I = {}; p.cols.forEach((c, i) => I[c] = i);
+          p.activas.forEach(r => { const k = String(r[I.cod_abasto]).trim(); if (!EX.sig.ci.has(k)) EX.sig.ci.set(k, []);
+            EX.sig.ci.get(k).push({ est: String(r[I.estado] || '').toUpperCase(), fsol: r[I.fecha_solicitada], fconf: r[I.fecha_confirmada], q: Number(r[I.cant_unidades]) || 0, oc: r[I.oc] }); }); }
+      }).catch(() => { EX.sig = { tr: new Map(), ci: new Map(), fallo: true }; });
+      return EX.sigProm;
+    }
+    function escEmp(r, q) { const emp = N(r.Empaque_Ter) || 1, a = N(r.Asignado), b = N(r.Bultos_Prim); let pr = a > 0 && b > 0 ? Math.round(a / b) : 1; if (!(pr >= 1 && pr <= emp)) pr = 1;
+      return Math.floor(q / pr) * pr; }   // empaque primario cerrado (no se pierde lo que no completa una caja master)
+    function escCalcular() {
+      const por = new Map(); filas().forEach(r => { const c = String(r.Codigo).trim(); if (!por.has(c)) por.set(c, []); por.get(c).push(r); });
+      const out = [];
+      por.forEach((L, c) => {
+        const T = totalRepartible(c); if (!(T > 0)) return;
+        const porU = new Map(); L.forEach(r => porU.set(r.Punto, (porU.get(r.Punto) || 0) + motorDe(r)));
+        let dom = '', dq = 0; porU.forEach((q, u) => { if (q > dq) { dq = q; dom = u; } });
+        if (!(dq > 0) || dq / T < 0.5) return;
+        const enCorte = new Set(L.map(r => nU(r.Punto)));
+        const cu = EX.cu.get(c) || [], otras = [];
+        let consDom = 0;
+        cu.forEach(f => { const u = nU(f.UE), cons = N(f.ConsumoBase);
+          if (u === nU(dom)) { consDom = cons; return; }
+          if (!cons || enCorte.has(u) || /^CEDIS /.test(u)) return;
+          const m = EX.ced.get(u); if (!m || nU(m.cedis) !== 'CEDIS PANAMA') return;
+          otras.push({ ue: f.UE, cat: m.cat, cons, ejec: N(f.Ejecucion), nec: Math.max(0, cons - N(f.Ejecucion)) }); });
+        const asig = [...porU.values()].reduce((a, b) => a + b, 0), queda = Math.max(0, T - asig);
+        const nec = otras.reduce((s, o) => s + o.nec, 0), consOtras = otras.reduce((s, o) => s + o.cons, 0);
+        if (!(nec > 0) || queda >= nec) return;
+        const domRows = L.filter(r => r.Punto === dom).sort((a, b) => motorDe(b) - motorDe(a));
+        const ceros = L.filter(r => r.Punto !== dom && motorDe(r) <= 0 && N(r.Solicitado) > 0);
+        const w = consDom || N(domRows[0].Solicitado) || 1;
+        const prop = Math.min(dq, escEmp(domRows[0], T * w / (w + nec)));
+        out.push({ c, nom: L[0].Suministro, dom, domRows, dq, T, queda, asig, pct: dq / T * 100, otras: otras.sort((a, b) => b.nec - a.nec), nec, consOtras, consDom, ceros, prop, dias: consOtras ? queda / (consOtras / 30) : 0 });
+      });
+      return out.sort((a, b) => b.pct - a.pct);
+    }
+    function escCuadrante(x) {
+      if (!EX.sig) return { tr: { v: '…', s: 'Leyendo SIGUELO' }, ci: { v: '…', s: '' }, lec: { c: 'info', v: 'Consultando tránsitos y citas', s: '' }, sug: 'prop' };
+      if (EX.sig.fallo) return { tr: { v: '—', s: 'SIGUELO no respondió' }, ci: { v: '—', s: 'sin datos de citas' }, lec: { c: 'info', v: 'Sin datos de tránsito', s: 'Sugerido: la parte proporcional de ' + x.dom }, sug: 'prop' };
+      const hoy = new Date().toISOString().slice(0, 10);
+      const tr = EX.sig.tr.get(x.c) || [], ci = EX.sig.ci.get(x.c) || [];
+      const ag = ci.filter(z => z.est === 'AGENDADA' && z.fconf && String(z.fconf).slice(0, 10) >= hoy).sort((a, b) => String(a.fconf).localeCompare(String(b.fconf)));
+      const pend = ci.filter(z => z.est === 'PENDIENTE');
+      const saldo = tr.reduce((s, f) => s + Number(f.saldo || 0), 0);
+      const fv = f => { const d = String(f || '').slice(0, 10); if (!d) return ''; const [y, m, dd] = d.split('-'); return Number(dd) + '-' + ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][Number(m) - 1]; };
+      const trv = tr.length ? { v: 'Sí', s: F(saldo) + ' de saldo · ' + tr.length + (tr.length === 1 ? ' documento' : ' documentos') + (tr[0].vencimiento_entrega ? ' · entrega vence ' + fv(tr.map(f => f.vencimiento_entrega).filter(Boolean).sort()[0]) : ''), c: 'ok' }
+        : ag.length ? { v: 'Sí', s: 'con cita agendada', c: 'ok' } : { v: 'No', s: 'ninguna orden con saldo hacia CEDIS Panamá', c: 'bad' };
+      let civ, lec, sug;
+      if (ag.length) { const a = ag[0], dias = Math.round((new Date(String(a.fconf).slice(0, 10)) - new Date(hoy)) / 864e5);
+        civ = { v: 'Agendada', s: fv(a.fconf) + ' · ' + F(a.q) + (a.oc ? ' · OC ' + a.oc : ''), c: 'ok' };
+        lec = dias <= 7 ? { c: 'ok', v: 'Llega en ' + (dias <= 0 ? 'hoy' : dias + (dias === 1 ? ' día' : ' días')), s: 'Sugerido: mantener lo del Motor; lo que falte se completa al recibir' } : { c: 'warn', v: 'Llega en ' + dias + ' días', s: 'Sugerido: la parte proporcional hasta que llegue' };
+        sug = dias <= 7 ? 'man' : 'prop'; }
+      else if (tr.length || pend.length) { civ = { v: 'Por coordinar', s: pend.length ? 'solicitud de cita sin confirmar' : 'viene, pero todavía sin cita', c: 'warn' };
+        lec = { c: 'warn', v: 'Viene sin fecha', s: 'Sugerido: la parte proporcional y avisar al planificador' }; sug = 'prop'; }
+      else { civ = { v: 'No hay', s: 'ni agendada ni por coordinar en SIGUELO', c: 'bad' }; lec = { c: 'bad', v: 'Nada en camino: racionar', s: 'Sugerido: la parte proporcional de ' + x.dom }; sug = 'prop'; }
+      return { tr: trv, ci: civ, lec, sug };
+    }
+    function escPintar() {
+      const box = document.getElementById('mEsc'); if (!box) return;
+      const L = EX.lista; box.hidden = !L.length; if (!L.length) { box.innerHTML = ''; return; }
+      const ok = okLeer()[AJ.corte || ''] || {}, editable = window.__ajVisible && window.__ajVisible();
+      const k = (c, l, v, st) => `<div class="m-esc-k ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${st}</div></div>`;
+      box.innerHTML = `<div class="m-esc-h"><b>Alerta de escaso · una sola unidad se lleva casi todo</b><span class="m-esc-nota" style="margin:0">${L.length} ${L.length === 1 ? 'renglón' : 'renglones'} · tránsitos y citas de SIGUELO${EX.sig && EX.sig.trF ? ' (tránsitos del ' + String(EX.sig.trF).slice(0, 10) + ', citas del ' + String(EX.sig.ciF || '').slice(0, 10) + ')' : ''}</span></div>` +
+        L.map((x, i) => {
+          const q = escCuadrante(x), pend = filasSku(x.c).some(r => AJ.pend.has(K(r))), man = ok[x.c];
+          const cuerpo = `<div class="m-esc-t"><b>${E(x.nom)} · ${E(x.c)}</b><br><b>${E(x.dom)}</b> recibe <b>${F(x.dq)}</b> de <b>${F(x.T)}</b> disponibles en el CEDIS: el <b>${Math.round(x.pct)} %</b>.</div>
+            <div class="m-esc-g">${k('bad', 'Queda en el CEDIS', F(x.queda), x.dias < 1 ? 'menos de un día de consumo' : 'unos ' + Math.floor(x.dias) + ' días de consumo')}
+              ${k('warn', 'Unidades de CEDIS Panamá que lo consumen', fmt(x.otras.length), 'necesitan ' + F(x.nec) + ' para el mes')}
+              ${k(x.ceros.length ? 'warn' : '', 'En este corte quedaron en 0', fmt(x.ceros.length), x.ceros.length ? F(x.ceros.reduce((s, r) => s + N(r.Solicitado), 0)) + ' pedidos' : 'ninguna')}
+              ${k('info', 'Parte proporcional de ' + E(x.dom), F(x.prop), Math.round(x.prop / x.T * 100) + ' % · según consumo mensual')}</div>
+            <div class="m-esc-q">${k(q.tr.c || '', 'Tránsito hacia CEDIS Panamá', q.tr.v, E(q.tr.s))}${k(q.ci.c || '', 'Cita', q.ci.v, E(q.ci.s))}${k('lec ' + q.lec.c, 'Lectura', q.lec.v, E(q.lec.s))}</div>
+            <table class="m-esc-tb"><thead><tr><th>Unidades que quedarían sin su consumo del mes</th><th>Nivel</th><th class="r">Consumo mes</th><th class="r">Recibido este mes</th><th class="r">Le falta</th></tr></thead><tbody>
+              ${x.otras.slice(0, 6).map(o => `<tr><td>${E(o.ue)}</td><td>${E(o.cat || '')}</td><td class="r">${F(o.cons)}</td><td class="r">${F(o.ejec)}</td><td class="r"><b>${F(o.nec)}</b></td></tr>`).join('')}
+              ${x.ceros.map(r => `<tr><td>${E(r.Punto)}</td><td>${E(r.Categoria || '')}</td><td class="r">${r.Consumo_Base ? F(r.Consumo_Base) : '—'}</td><td class="r">—</td><td class="r"><span class="m-tag m-tag-bad">pidió ${F(r.Solicitado)} · quedó en 0</span></td></tr>`).join('')}
+              ${x.otras.length > 6 ? `<tr><td colspan="5" class="m-esc-nota">y ${x.otras.length - 6} unidades más</td></tr>` : ''}</tbody></table>
+            ${man ? `<div class="m-esc-ok">Revisado: se mantiene lo del Motor · ${E(man)}</div>` : pend ? '<div class="m-esc-ok">Hay un ajuste pendiente en este renglón: revíselo en la tabla y guárdelo.</div>' : ''}
+            ${editable && !man ? `<div class="m-esc-a">
+              <button type="button" class="m-btn ${q.sug === 'prop' ? 'm-btn-pri' : 'm-btn-out'}" data-esc-a="prop" data-esc-c="${E(x.c)}">Dar a ${E(x.dom)} su parte (${F(x.prop)}) y dejar el resto</button>
+              ${x.ceros.length ? `<button type="button" class="m-btn m-btn-out" data-esc-a="ceros" data-esc-c="${E(x.c)}">Cubrir primero las ${x.ceros.length} que quedaron en 0</button>` : ''}
+              <button type="button" class="m-btn ${q.sug === 'man' ? 'm-btn-pri' : 'm-btn-out'}" data-esc-a="man" data-esc-c="${E(x.c)}">Mantener lo del Motor (pide motivo)</button>
+              <span class="m-esc-nota">Cada opción queda como ajuste pendiente que usted revisa y guarda. El Motor no cambia.</span></div>
+              <div class="m-esc-a" id="escMot_${E(x.c)}" hidden><input type="text" placeholder="Motivo para mantener lo del Motor" maxlength="120"><button type="button" class="m-btn m-btn-hoja" data-esc-a="manok" data-esc-c="${E(x.c)}">Confirmar</button></div>` : ''}`;
+          return `<div class="m-esc-it">${i < 3 ? cuerpo : `<details><summary><b>${E(x.nom)}</b> · ${E(x.dom)} se lleva el ${Math.round(x.pct)} %</summary>${cuerpo}</details>`}</div>`;
+        }).join('') + `<div class="m-esc-nota">Aparece cuando una sola unidad se lleva la mitad o más de lo disponible y lo que queda no cubre el consumo del mes de las demás unidades que abastece CEDIS Panamá. Consumo: cuotas.json${EX.cuFecha ? ' del ' + String(EX.cuFecha).slice(0, 10) : ''}.</div>`;
+    }
+    window.__escRefresh = function () {
+      const rows = filas(); if (window._MODO_ACTUAL === 'history') { EX.lista = []; window.__escSet = new Set(); escPintar(); return; }
+      const key = rows.length + '|' + AJ.corte + '|' + AJ.pend.size + '|' + Object.keys(AJ.lotes || {}).length + '|' + rows.reduce((s, r) => s + motorDe(r), 0);
+      if (key === EX.k) { escPintar(); return; } EX.k = key;
+      // primero sin datos externos: ¿hay algún renglón donde una unidad se lleve la mitad o más?
+      const hay = (() => { const por = new Map(); rows.forEach(r => { const c = String(r.Codigo).trim(), m = por.get(c) || new Map(); m.set(r.Punto, (m.get(r.Punto) || 0) + motorDe(r)); por.set(c, m); });
+        for (const [c, m] of por) { const T = totalRepartible(c); if (T > 0 && Math.max(...m.values()) / T >= 0.5) return true; } return false; })();
+      if (!hay) { EX.lista = []; if (window.__escSet && window.__escSet.size) { window.__escSet = new Set(); window.__escVer = (window.__escVer || 0) + 1; window.__revPintar && window.__revPintar(); } escPintar(); return; }
+      escDatos().then(() => {
+        EX.lista = escCalcular();
+        const nuevo = new Set(EX.lista.map(x => x.c)), viejo = window.__escSet || new Set();
+        const cambio = nuevo.size !== viejo.size || [...nuevo].some(c => !viejo.has(c));
+        window.__escSet = nuevo; if (cambio) { window.__escVer = (window.__escVer || 0) + 1; window.__revPintar && window.__revPintar(); }
+        escPintar();
+        if (EX.lista.length && !EX.sig) escSiguelo().then(escPintar);
+      }).catch(e => console.warn('escaso:', e));
+    };
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-esc-a]'); if (!b) return;
+      const x = EX.lista.find(z => z.c === b.dataset.escC); if (!x) return;
+      const a = b.dataset.escA;
+      if (a === 'man') { const m = document.getElementById('escMot_' + x.c); if (m) { m.hidden = false; const inp = m.querySelector('input'); if (inp) inp.focus(); } return; }
+      if (a === 'manok') { const inp = b.parentElement.querySelector('input'), mot = String(inp && inp.value || '').trim();
+        if (mot.length < 5) { toast('Escriba el motivo para mantener lo del Motor.'); return; }
+        const o = okLeer(), k = AJ.corte || ''; o[k] = Object.assign({}, o[k] || {}, { [x.c]: mot }); okGuardar(o); escPintar(); toast('Queda registrado como revisado en este equipo.'); return; }
+      if (a === 'prop') {   // se le quita a la unidad dominante lo que pasa de su parte; lo liberado queda libre en el CEDIS
+        let sobra = x.dq - x.prop; x.domRows.forEach(r => { const m = motorDe(r), q = Math.min(m, sobra); poner(r, m - q, 'Distribución de escasos'); sobra -= q; });
+        toast(E(x.dom) + ' queda con ' + F(x.prop) + '. Quedan ' + F(x.T - (x.asig - x.dq + x.prop)) + ' libres para las demás unidades. Revise y guarde.'); }
+      if (a === 'ceros') {
+        const pri = r => ({ HOSPITAL: 1, 'POLICLINICA ALTO VOLUMEN': 2, 'POLICLINICA BAJO VOLUMEN': 3, ULAPS: 4, CAPPS: 5 }[String(r.Categoria || '').toUpperCase()] || 9);
+        const Z = x.ceros.slice().sort((a, b) => pri(a) - pri(b)), pide = Z.reduce((s, r) => s + escEmp(r, N(r.Solicitado)), 0);
+        const otrasAsig = x.asig - x.dq, nuevoDom = Math.max(0, Math.min(x.dq, escEmp(x.domRows[0], x.T - otrasAsig - pide)));
+        let sobra = x.dq - nuevoDom; x.domRows.forEach(r => { const m = motorDe(r), q = Math.min(m, sobra); poner(r, m - q, 'Distribución de escasos'); sobra -= q; });
+        let libre = x.T - otrasAsig - nuevoDom; Z.forEach(r => { const q = Math.min(escEmp(r, N(r.Solicitado)), escEmp(r, libre)); if (q > 0) { poner(r, q, 'Distribución de escasos'); libre -= q; } });
+        toast('Propuesta: primero las unidades que quedaron en 0; ' + E(x.dom) + ' queda con ' + F(nuevoDom) + '. Revise y guarde.'); }
+      repintar(); escPintar();
+    });
+
     document.addEventListener('click', ev => {
       const e1 = ev.target.closest('[data-aj-esc]'); if (e1) { document.getElementById('ajEscM').hidden = true; pintarLotes(e1.dataset.ajEsc); document.getElementById('ajLotesM').hidden = false; return; }
       const e2 = ev.target.closest('[data-aj-rep]'); if (e2) { repartir(pintarLotes._cod, e2.dataset.ajRep); return; }
