@@ -373,6 +373,14 @@
   .log-row{border-top:1px solid #edf0f5;}
   .dia-nav select{color:#0b1f3a;}
   .toast{border-radius:10px!important;}
+
+  /* 01-ene-2027 · búsqueda predictiva propia (regla: nada de listas del navegador) */
+  .acw{position:relative;min-width:0}.acw input{width:100%}
+  .acl{position:absolute;left:0;top:calc(100% + 3px);min-width:100%;width:max-content;max-width:640px;background:#fff;border:1px solid #d3dbe6;border-radius:10px;box-shadow:0 8px 24px rgba(11,31,58,.16);max-height:320px;overflow:auto;z-index:60}
+  .acl[hidden]{display:none}.acl div{padding:7px 11px;border-bottom:1px solid #edf0f5;cursor:pointer;font-size:12.5px;line-height:1.3;color:#1d2733}
+  .acl div:last-child{border-bottom:none}.acl div:hover,.acl div.on{background:#eef4fb}
+  .acl b{font-family:ui-monospace,Consolas,monospace;font-size:12px;margin-right:7px;color:#0b1f3a}.acl span{color:#6b7785;font-size:11.5px;display:block}
+  .acl mark{background:#fff1b8;color:inherit;padding:0}.acl .nada{cursor:default;color:#6b7785}
 </style>
 </head>
 <body>
@@ -474,7 +482,7 @@
       <input type="text" id="mNdoc" placeholder="8085-2026-1-305" autocomplete="off"/>
       <select id="mTipo"><option>Urgencia</option><option>Mensual</option><option>Otro</option></select>
       <input type="date" id="mFecha"/>
-      <select id="mUE"><option value="">— Seleccione —</option></select>
+      <div class="acw"><input id="mUE" placeholder="Escriba la unidad ejecutora" autocomplete="off"><div class="acl" id="acUE" hidden></div></div>
     </div>
     <div class="mf-aviso" id="mAviso" aria-live="polite"></div>
     <div class="mf-lh"><span>Código</span><span>Suministro</span><span style="text-align:right">Cantidad</span><span>Grupo</span><span>Papelería</span><span></span></div>
@@ -917,8 +925,11 @@ async function cargarUECanonicas(){
 function poblarFormularioManual(){
   const selUE=document.getElementById('mUE');
   cargarUECanonicas().then(function(ues){
-    if(selUE && ues && ues.length && selUE.options.length<=1){
-      selUE.innerHTML='<option value="">— Seleccione —</option>'+ues.map(u=>`<option>${u}</option>`).join('');
+    if(selUE && ues && ues.length && !selUE.dataset.ac){
+      selUE.dataset.ac='1';
+      acAdjuntar(selUE, document.getElementById('acUE'), ()=>ues.map(u=>({k:'',t:u,s:acNorm(u)})), it=>{ selUE.value=it.t; mRevisarNumero(); const c=document.querySelector('#mRows .c-cod'); if(c) c.focus(); });
+      // solo vale una unidad de la lista: al salir, si no coincide, se corrige o se vacía
+      selUE.addEventListener('blur',()=>setTimeout(()=>{ const v=acNorm(selUE.value.trim()); if(!v) return; const ok=ues.find(u=>acNorm(u)===v)||(ues.filter(u=>acNorm(u).includes(v)).length===1?ues.find(u=>acNorm(u).includes(v)):null); selUE.value=ok||''; if(!ok) toast('Elija la unidad ejecutora de la lista.'); },150));
     }
   });
   catCargar_();
@@ -958,8 +969,8 @@ function mIrAConfirmar(n){ switchTab('recepcion'); const q=document.getElementBy
 /* Renglones */
 function mAddRow(){
   const box=document.getElementById('mRows'), d=document.createElement('div'); d.className='mf-l';
-  d.innerHTML=`<input type="text" class="c-cod" placeholder="Código o busque…" autocomplete="off" list="dlRenCod"/>
-    <input type="text" class="c-sum" placeholder="Escriba el nombre para buscar" autocomplete="off" list="dlRenNom"/>
+  d.innerHTML=`<input type="text" class="c-cod" placeholder="Código o busque…" autocomplete="off"/>
+    <input type="text" class="c-sum" placeholder="Escriba el nombre para buscar" autocomplete="off"/>
     <input type="text" class="c-sol n" placeholder="0" inputmode="numeric"/>
     <span class="g"></span>
     <label><input type="checkbox" class="c-pap"/>Papelería</label>
@@ -974,8 +985,11 @@ function mAddRow(){
     if(x){ g.textContent=x[1]||''; iC.classList.remove('fuera'); if(x[1]==='PAPELERIA'){ pap.checked=true; pintar(); } }
     else { g.textContent='fuera de catálogo'; iC.classList.add('fuera'); }
   };
-  iC.addEventListener('input',()=>{ const x=CAT_REN&&CAT_REN[iC.value.trim()]; if(x){ iS.value=x[0]; iQ.focus(); } pintar(); mResumen(); });
-  iS.addEventListener('input',()=>{ const c=CAT_POR_NOMBRE&&CAT_POR_NOMBRE[iS.value.trim().toUpperCase()]; if(c){ iC.value=c; pintar(); iQ.focus(); } mResumen(); });
+  // mientras escribe no se marca «fuera de catálogo»; se revisa al elegir de la lista o al salir del campo
+  iC.addEventListener('input',()=>{ iC.classList.remove('fuera'); if(!pap.checked){ g.className='g'; g.textContent=''; } mResumen(); });
+  iC.addEventListener('blur',()=>setTimeout(()=>{ const x=CAT_REN&&CAT_REN[iC.value.trim()]; if(x && !iS.value.trim()) iS.value=x[0]; pintar(); mResumen(); },150));
+  iS.addEventListener('input',mResumen);
+  acRenglon(iC, iS, iQ, ()=>{ pintar(); mResumen(); });
   iQ.addEventListener('input',mResumen);
   pap.addEventListener('change',()=>{ pintar(); mResumen(); });
   iQ.addEventListener('keydown',e=>{ if(e.key!=='Enter') return; e.preventDefault(); mAddRow(); });
@@ -1281,21 +1295,45 @@ function dLimpiar(){
    renglón se llene solo. Se carga una vez; si no carga, la captura sigue funcionando como antes (a mano). */
 let CAT_REN = null;            // { cod: [suministro, grupo] }
 let CAT_POR_NOMBRE = null;     // { SUMINISTRO EN MAYÚSCULAS: cod }
+let CAT_LISTA = [];            // [{k:cod, t:suministro, sub:grupo, s:texto normalizado}] para la búsqueda predictiva
+/* 01-ene-2027 · Búsqueda predictiva propia (regla acordada: nada de listas del navegador). Mismo patrón que Curvas de
+   Inventario / Tablero de Cobertura / Expediente: la lista se filtra mientras se escribe (todas las palabras), resalta lo
+   que coincide, flechas para moverse, Enter o clic para elegir, Esc para cerrar. Lee del catálogo ya cargado (estático). */
+function acNorm(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(); }
+function acAdjuntar(inp, box, fuente, pick, minimo){
+  let cur=-1, L=[]; minimo=minimo||0;
+  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const hl=(t,w)=>{ if(!w) return esc(t); const i=acNorm(t).indexOf(w); return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+w.length))+'</mark>'+esc(t.slice(i+w.length)); };
+  const draw=()=>{ const q=acNorm(inp.value.trim()); if(q.length<minimo){ box.hidden=true; return; }
+    const ws=q.split(/\s+/).filter(Boolean), items=fuente()||[];
+    L=items.filter(it=>ws.every(w=>it.s.includes(w))).slice(0,40); cur=L.length?0:-1;
+    box.innerHTML=L.length?L.map((it,i)=>`<div data-i="${i}" class="${i===cur?'on':''}">${it.k?'<b>'+hl(it.k,ws[0]||'')+'</b>':''}${hl(it.t,ws[ws.length-1]||'')}${it.sub?'<span>'+esc(it.sub)+'</span>':''}</div>`).join(''):'<div class="nada">Sin coincidencias en el catálogo</div>';
+    box.hidden=false; };
+  const mark=()=>{ [...box.children].forEach((d,i)=>d.classList.toggle('on',i===cur)); const e=box.children[cur]; if(e&&e.scrollIntoView) e.scrollIntoView({block:'nearest'}); };
+  inp.addEventListener('focus',draw); inp.addEventListener('input',draw);
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){ if(box.hidden) draw(); cur=Math.min(cur+1,L.length-1); mark(); e.preventDefault(); }
+    else if(e.key==='ArrowUp'){ cur=Math.max(cur-1,0); mark(); e.preventDefault(); }
+    else if(e.key==='Enter' && !box.hidden && cur>=0 && L[cur]){ e.preventDefault(); e.stopImmediatePropagation(); const it=L[cur]; box.hidden=true; pick(it); }
+    else if(e.key==='Escape'){ box.hidden=true; } });
+  box.addEventListener('mousedown',e=>{ const d=e.target.closest('div[data-i]'); if(!d) return; e.preventDefault(); const it=L[+d.dataset.i]; box.hidden=true; pick(it); });
+  inp.addEventListener('blur',()=>setTimeout(()=>{ box.hidden=true; },120));
+}
+/* Envuelve los campos código y suministro de una fila con su lista predictiva; al elegir llena los dos y pasa a la cantidad */
+function acRenglon(iC, iS, iQ, alElegir){
+  [iC,iS].forEach(inp=>{ if(inp.parentElement && inp.parentElement.classList.contains('acw')) return;
+    const w=document.createElement('div'); w.className='acw'; inp.parentNode.insertBefore(w,inp); w.appendChild(inp);
+    const b=document.createElement('div'); b.className='acl'; b.hidden=true; w.appendChild(b);
+    acAdjuntar(inp, b, ()=>CAT_LISTA, it=>{ iC.value=it.k; iS.value=it.t; if(alElegir) alElegir(); iQ.focus(); }, inp===iC?2:3); });
+}
 function catCargar_(){
   if (CAT_REN) return Promise.resolve(CAT_REN);
   return fetch('renglones.json?t=' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(d => {
-    CAT_REN = {}; CAT_POR_NOMBRE = {};
-    const dc = document.createElement('datalist'); dc.id = 'dlRenCod';
-    const dn = document.createElement('datalist'); dn.id = 'dlRenNom';
-    let hc = '', hn = '';
-    const esc = x => String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    CAT_REN = {}; CAT_POR_NOMBRE = {}; CAT_LISTA = [];
     (d.r || []).forEach(x => {
       CAT_REN[x[0]] = [x[1], x[2]]; if (x[1]) CAT_POR_NOMBRE[x[1].toUpperCase()] = x[0];
-      hc += `<option value="${esc(x[0])}">${esc(x[1])}</option>`;
-      if (x[1]) hn += `<option value="${esc(x[1])}">${esc(x[0])}</option>`;
+      CAT_LISTA.push({ k: String(x[0]), t: String(x[1] || ''), sub: x[2] || '', s: acNorm(x[0] + ' ' + (x[1] || '')) });
     });
-    dc.innerHTML = hc; dn.innerHTML = hn;
-    document.body.appendChild(dc); document.body.appendChild(dn);
     return CAT_REN;
   }).catch(() => { CAT_REN = null; return null; });
 }
@@ -1308,15 +1346,9 @@ function catEnlazar_(d){
     if (x) { iC.classList.remove('fuera'); iC.title = ''; if (g) g.textContent = x[1] || ''; }
     else { iC.classList.add('fuera'); iC.title = 'Este código no está en el catálogo de MAESTROS_DINALOG. Verifíquelo; se puede guardar igual.'; if (g) g.textContent = 'fuera de catálogo'; }
   };
-  iC.addEventListener('input', () => {
-    const x = CAT_REN && CAT_REN[iC.value.trim()];
-    if (x) { iS.value = x[0]; marcar(); iQ.focus(); } else marcar();
-  });
-  iC.addEventListener('blur', marcar);
-  iS.addEventListener('input', () => {
-    const c = CAT_POR_NOMBRE && CAT_POR_NOMBRE[iS.value.trim().toUpperCase()];
-    if (c) { iC.value = c; marcar(); iQ.focus(); }
-  });
+  iC.addEventListener('input', () => { iC.classList.remove('fuera'); iC.title = ''; if (g) g.textContent = ''; });
+  iC.addEventListener('blur', () => setTimeout(() => { const x = CAT_REN && CAT_REN[iC.value.trim()]; if (x && !iS.value.trim()) iS.value = x[0]; marcar(); }, 150));
+  acRenglon(iC, iS, iQ, marcar);
   iQ.addEventListener('keydown', e => {   // Enter en la cantidad: renglón nuevo, listo para el siguiente código
     if (e.key !== 'Enter') return; e.preventDefault();
     const box = d.closest('.cap-box'); const f8 = box && box.id ? box.id : null;
@@ -1330,8 +1362,8 @@ function dAddRow(f8){
   if(!box) return;
   const d=document.createElement('div');
   d.className='cap-row';
-  d.innerHTML=`<input type="text" placeholder="Código o busque…" class="c-cod" autocomplete="off" list="dlRenCod"/>
-    <input type="text" placeholder="Suministro: escriba el nombre para buscar" class="c-sum" autocomplete="off" list="dlRenNom"/>
+  d.innerHTML=`<input type="text" placeholder="Código o busque…" class="c-cod" autocomplete="off"/>
+    <input type="text" placeholder="Suministro: escriba el nombre para buscar" class="c-sum" autocomplete="off"/>
     <input type="text" placeholder="0" class="c-sol n" inputmode="numeric"/>
     <span class="c-grp"></span>`;
   box.appendChild(d);
